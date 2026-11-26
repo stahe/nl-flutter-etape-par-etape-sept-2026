@@ -1,0 +1,971 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het mobiele framework [Flutter]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026/inleiding.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="de-werkomgeving-inrichten.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1. Inleiding - Stapsgewijze inleiding tot het mobiele framework [Flutter]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het mobiele framework [Flutter]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-inleiding" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het mobiele framework [Flutter]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Inleiding
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het mobiele framework [Flutter]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="inleiding.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-de-rol-van-flutter-in-een-client-serverapplicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. De rol van Flutter in een client-serverapplicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-gebruikte-hulpmiddelen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Gebruikte hulpmiddelen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-schermafbeeldingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Schermafbeeldingen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-de-voorbeelden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. De voorbeelden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-inhoud-van-het-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Inhoud van het document
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-werkomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aan-de-slag-met-flutter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Aan de slag met Flutter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="widgets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Widgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="routering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Routering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asynchrone-verwerking-en-gedeelde-toestand.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Asynchrone verwerking en gedeelde toestand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-rdvmedecins-server-een-blackbox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. De RdvMedecins-server, een blackbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="communiceren-met-de-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Communiceren met de server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-flutter-client-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de Flutter-client voor de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uitrol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Uitrol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-inleiding">1. <span style="color: #2e74b5">Inleiding</span></h1>
+<p>De PDF van het document staat <a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQDimCYP5rbOTLDyT_5bI9BiARBaSHEahgK71IKTf_tVzwE?e=YEXUYv"><u><span style="color: #0563c1">HIER</span></u></a>.</p>
+<p>De codes van het document staan <a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQD1GmdQ3Q-eRZIg31TwNdhqAUUyWMpoxQQ44B4U2PDlaiY?e=acw6gf"><u><span style="color: #0563c1">HIER</span></u></a>.</p>
+<p>Dit document is een product van de AI Claude van Anthropic. Het volgt de cursus <a href="https://stahe.github.io/nl-react-etape-par-etape-sept-2026/"><u><span style="color: #0563c1">„Stapsgewijze inleiding tot het webframework React</span></u></a>”, waaraan het de opzet, de voorbeelden en de casus ontleent, maar met een ander doel:</p>
+<ul>
+<li>In de cursussen <em>[React]</em>, <em>[Vue.js]</em> en <em>[Angular]</em> draait de applicatie in een browser; ze wordt gebouwd met HTML, CSS en <em>[JavaScript]</em>;</li>
+<li>In deze cursus is de applicatie een <strong>mobiele</strong> app, geschreven met het framework <em>[Flutter]</em> en de taal <em>[Dart]</em>, die draait op een <em>[Android]</em>-telefoon. Dezelfde code genereert zonder enige wijziging ook een webapplicatie (en een <em>[Windows]</em>-, <em>[macOS]-,</em> of <em>[Linux]-</em>applicatie).</li>
+</ul>
+<p>De server blijft echter dezelfde: het is de JSON-server <em>[RdvMedecins]</em> uit eerdere lessen, geschreven met <em>[NestJS]</em>. En de schermen van de applicatie zijn die welke lezers van de andere lessen al kennen (inloggen met CAPTCHA, agenda van de arts, afsprakenvenster, patiëntenportaal, beheer van artsen en clients, accountaanmaak, Engels en Frans), aangepast aan een telefoonscherm.</p>
+<p>Het document volgt dezelfde opbouw als zijn voorgangers: eerst talrijke korte voorbeelden, elk gericht op een concept van <em>[Flutter]</em>, gevolgd door een volledige casus: de <em>[Flutter]</em>-client van de applicatie <em>[RdvMedecins]</em>, met alle bestanden volledig van commentaar voorzien. De 25 voorbeelden hebben dezelfde nummers als die van de cursus <em>[React]</em>: lezers die vertrouwd zijn met <em>[React]</em>, <em>[Vue.js]</em> of <em>[Angular]</em> vinden dezelfde voorbeelden terug, geschreven in de stijl van <em>[Flutter]</em>.</p>
+<p>Er bestaat al een cursus over dit onderwerp: <a href="https://stahe.github.io/nl-flutter-nestjs-sept-2026/"><u><span style="color: #0563c1">Een client-servervoorbeeld - Flutter / NestJS (2026)</span></u></a>, die meteen vanaf het begin een volledige client presenteert. Dit document verschilt in aanpak: we leren <em>[Flutter]</em> stap voor stap, aan de hand van kleine voorbeelden, voordat we de volledige client aanpakken; en de server wordt behandeld als een blackbox, waarvan alleen de API en de JSON ons interesseren.</p>
+<p>Een basiskennis van de taal <em>[Dart]</em> wordt verondersteld: deze grondbeginselen komen aan bod in de cursus <a href="https://stahe.github.io/nl-dart-sept-2026/"><u><span style="color: #0563c1">„Inleiding tot de taal Dart aan de hand van voorbeelden” (2026)</span></u></a>. Taalkenmerken die specifiek zijn voor <em>[Flutter]</em> (benoemde parameters, klassen, <strong><em>[async]</em></strong> / <strong><em>[await]</em></strong>, collecties enzovoort) worden echter in de loop van de voorbeelden herhaald zodra ze worden gebruikt.</p>
+<h2 id="11-de-rol-van-flutter-in-een-client-serverapplicatie">1.1. <span style="color: #2e74b5">De rol van Flutter in een client-serverapplicatie</span></h2>
+<p>De applicatie bestaat uit twee delen, die alleen via HTTP-verzoeken met elkaar communiceren:</p>
+<p><img src="images/1000000000000AF40000032CDB49CCB9.png" width="605" height="175" style="width:16cm;height:4.634cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000AF40000032CDB49CCB9.png" /></p>
+<ul>
+<li>1: De <em>[Flutter]</em>-applicatie, die op de telefoon draait, stuurt een HTTP-verzoek naar de server, bijvoorbeeld <strong><em>[GET /api/schedule?doctorId=1&amp;day=2026-10-05]</em></strong>;</li>
+<li>2: De server antwoordt met JSON-gegevens: de agenda van deze arts voor die dag. Hij genereert geen pagina&#x27;s;</li>
+<li>3: Met deze gegevens werkt <em>[Flutter]</em> het scherm van de telefoon bij.</li>
+</ul>
+<p>Dit is precies de architectuur van de clients <em>[React]</em>, <em>[Vue.js]</em> en <em>[Angular]</em>: het enige verschil is wat de weergave genereert. Waar een browser een pagina opbouwt uit HTML en CSS, <em>[Flutter]</em> <strong>tekent</strong> elke pixel op het scherm zelf, met een eigen grafische engine. Het gebruikt niet de componenten van het systeem (de knoppen van <em>[Android]</em> of <em>[iOS]</em>): het bootst ze na of levert eigen componenten. Daardoor kan dezelfde applicatie tot op de pixel nauwkeurig worden weergegeven op een <em>[Android]</em>-telefoon, een <em>[iPhone]</em>, in een browser of op een computer.</p>
+<p><em>[Flutter]</em> is een framework dat door <em>[Google]</em> is ontwikkeld en in 2018 is uitgebracht. Het is momenteel het meest gebruikte framework voor het schrijven van mobiele apps voor <em>[Android]</em> en <em>[iOS]</em> met één enkele codebasis. Het berust op drie kernconcepten:</p>
+<ul>
+<li><strong>alles is een widget</strong>: het scherm wordt beschreven door een boom van widgets, objecten die elk een deel van de interface vertegenwoordigen, zoals een tekst, een knop, een marge, een kolom of een heel scherm. U maakt uw eigen widgets door die van <em>[Flutter]</em> samen te voegen;</li>
+<li><strong>de interface is een functie van de toestand</strong>: een widget heeft een methode <strong><em>[build()]</em></strong> die beschrijft wat er moet worden weergegeven op basis van zijn gegevens. Wanneer de gegevens veranderen (<strong><em>[setState()]</em></strong>), roept <em>[Flutter]</em> de methode <strong><em>[build()]</em></strong> aan, vergelijkt de nieuwe boom met de oude en tekent opnieuw wat is veranderd. We schrijven nooit code die het scherm wijzigt: we beschrijven het scherm op basis van zijn toestand. Lezers van de cursus <em>[React]</em> herkennen dit principe: het is hetzelfde als dat van componenten en <strong><em>[useState]</em></strong>;</li>
+<li><strong>een taal,</strong> <em>[Dart]</em>, die wordt gecompileerd naar machinecode voor de telefoon (wat snelle applicaties oplevert), of naar <em>[JavaScript]</em> of <em>[WebAssembly]</em> voor de browser. Tijdens de ontwikkeling <em>[Dart]</em> maakt <strong>hot reloading</strong> mogelijk: een codewijziging wordt binnen één seconde toegepast op de draaiende applicatie, zonder dat de toestand verloren gaat.</li>
+</ul>
+<p>Net als <em>[React]</em>, <em>[Flutter]</em> is geen „alles-in-één”-framework voor de communicatie met een server: de HTTP-client, de router, de gedeelde toestand en de vertalingen worden geleverd door <strong>pakketten</strong> (bibliotheken) die op de website <a href="https://pub.dev/"><u><span style="color: #0563c1">pub.dev</span></u></a> worden gepubliceerd. Deze cursus gebruikt de pakketten die in de documentatie van <em>[Flutter]</em> worden aanbevolen en die grotendeels worden onderhouden door het team van <em>[Flutter]</em> zelf: <em>[http]</em> (HTTP-verzoeken), <em>[go_router]</em> (de router), <em>[provider]</em> (gedeelde toestand), <em>[shared_preferences]</em> (opslag op het apparaat), <em>[intl]</em> (datums en getallen in elke taal), <em>[flutter_svg]</em> (SVG-afbeeldingen).</p>
+<h2 id="12-gebruikte-hulpmiddelen">1.2. <span style="color: #2e74b5">Gebruikte hulpmiddelen</span></h2>
+<p>De voorbeelden zijn geschreven en getest met de volgende hulpmiddelen (de installatie ervan wordt beschreven in de bijlage):</p>
+<ul>
+<li>de SDK <em>[Flutter]</em> 3.44, die ook de SDK <em>[Dart]</em> 3.12 bevat;</li>
+<li>de editor <em>[Visual Studio Code]</em> en de extensie <em>[Flutter]</em> (die ook de extensie <em>[Dart]</em> installeert);</li>
+<li><em>[Android Studio]</em>, uitsluitend voor het beheer van emulators, en de SDK <em>[Android]</em>: een <strong>[Android]</strong><em>-emulator</em> (een gesimuleerde telefoon op de computer) of een echte <em>[Android]</em>-telefoon die op de computer is aangesloten;</li>
+<li>de browser <em>[Chrome]</em>, voor de webversie van de applicaties;</li>
+<li>het DBMS [MySQL] (of <em>[MariaDB]</em>), bijvoorbeeld dat van <em>[Laragon]</em> onder <em>[Windows]</em> , en <em>[Node.js]</em>: deze zijn vereist voor de JSON-server, zoals beschreven in het hoofdstuk waarin die wordt geïntroduceerd;</li>
+<li>het opdrachtregelprogramma <em>[curl]</em>, dat de ruwe HTTP-antwoorden weergeeft.</li>
+</ul>
+<p>De gebruikte pakketten zijn die uit de bestanden <em>[pubspec.yaml]</em>: <em>[go_router]</em> 16, <em>[provider]</em> 6, <em>[http]</em> 1.5, <em>[shared_preferences]</em> 2.5, <em>[flutter_svg]</em> 2, <em>[intl]</em>, en de pakketten <em>[flutter_localizations]</em> en <em>[flutter_test]</em> die met <em>[Flutter]</em> worden meegeleverd.</p>
+<h2 id="13-schermafbeeldingen">1.3. <span style="color: #2e74b5">Schermafbeeldingen</span></h2>
+<p>De schermafbeeldingen in dit document zijn automatisch gegenereerd door <em>[Flutter]</em> <strong>-tests</strong> (<em>[test/captures]</em> in de projectmappen): elke test start een voorbeeld, werkt ermee zoals een gebruiker dat zou doen (tekst invoeren, op knoppen tikken) en geeft vervolgens de engine van <em>[Flutter]</em> opdracht het scherm als afbeeldingsbestand weer te geven in de resolutie van een <em>[Android]</em>-telefoon (1080 x 2340 pixels). Het zijn dus echte schermen van de app, weergegeven door dezelfde engine als op de telefoon; alleen de statusbalk van de telefoon (tijd, batterij) en het schermtoetsenbord ontbreken. In het hoofdstuk over het eerste voorbeeld ziet u dezelfde app draaien op een <em>[Android]</em>-emulator.</p>
+<h2 id="14-de-voorbeelden">1.4. <span style="color: #2e74b5">De voorbeelden</span></h2>
+<p>De code in dit document is georganiseerd in drie mappen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>en-flutter-etape-par-etape-sept-2026/
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── examples_flutter/          the 25 small Flutter examples (a single project)
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>├── rdvmedecins-nestjs-json/   the RdvMedecins JSON server (the "black box")
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>└── rdvmedecins_flutter/       the Flutter client of the case study
+</code></pre></div></td></tr></table></div>
+<p>De voorbeelden vormen samen één enkel <em>[Flutter]</em>-project, waarbij elk voorbeeld zich in een map binnen <em>[lib/]</em> bevindt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>examples_flutter/
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>├── android/                    the Android project (generated by Flutter)
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>├── web/                        the web project (generated by Flutter)
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>├── windows/                    the Windows project (generated by Flutter)
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>├── assets/                     the files shipped with the application (images, dictionaries)
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>├── lib/
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>│   ├── main.dart               the default entry point (it launches example 01)
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a>│   ├── ex01_first_application/
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>│   │   └── main.dart           the entry point of example 01
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a>│   ├── ex02_state/
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a>│   ├── ...
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>│   ├── ex25_server_errors/
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a>│   └── common/                 code shared by examples 22 to 25
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a>├── test/                       the tests (and the making of the screenshots)
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a>├── analysis_options.yaml       the rules of the code analyzer
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a>├── pubspec.yaml                the description of the project and of its packages
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a>└── web_dev_config.yaml         the web development server (examples 22 to 25)
+</code></pre></div></td></tr></table></div>
+<p>De platformspecifieke mappen (<em>[android/]</em>, <em>[web/]</em>, <em>[windows/]</em>) worden niet volledig meegeleverd: het zijn kleine projecten, <em>[Android]</em> (web) en <em>[Windows]</em>, die <em>[Flutter]</em> kan genereren en die afhankelijk zijn van de geïnstalleerde versie van <em>[Flutter]</em> . U bouwt ze eenmalig en downloadt daarna de pakketten in een console die is geopend in de map <em>[examples_flutter]</em> (in <em>[VS Code]</em>: menu Terminal / Nieuwe terminal):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>flutter create --platforms=android,web,windows --org fr.stahe --project-name examples_flutter .
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>flutter pub get
+</code></pre></div></td></tr></table></div>
+<p><em>[flutter create .]</em> (de punt staat voor de huidige map) vult het project aan zonder bestaande bestanden te wijzigen: het meegeleverde bestand <em>[android/app/src/main/AndroidManifest.xml]</em> (zie voorbeeld 22) blijft behouden. Als u deze stap overslaat, mislukt <em>[flutter run]</em> op een telefoon met een misleidende melding: „Build failed due to use of deleted Android v1 embedding” (<em>[Flutter]</em> vindt het <em>[Android]</em>-project niet en gaat ervan uit dat het heel oud is).</p>
+<p>Voer vervolgens een voorbeeld uit door het bestand <em>[main.dart]</em> op te geven met de optie <em>[-t]</em> (van „target”):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>flutter run -t lib/ex01_first_application/main.dart
+</code></pre></div></td></tr></table></div>
+<p><em>[flutter run]</em> vraagt op welk apparaat de applicatie moet draaien als er meerdere apparaten worden gevonden (een <em>[Android]</em>-emulator, <em>[Chrome]</em>, <em>[Windows]</em>...). U kunt dit opgeven met de optie <em>[-d]</em> (van „device”):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>flutter run -d emulator-5554 -t lib/ex01_first_application/main.dart
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>flutter run -d chrome -t lib/ex01_first_application/main.dart
+</code></pre></div></td></tr></table></div>
+<p>Terwijl de applicatie draait, accepteert de console enkele commando&#x27;s van één letter: <strong>r</strong> (hot reload: codewijzigingen worden toegepast en de toestand blijft behouden), <strong>R</strong> (hot restart: de applicatie start helemaal opnieuw), <strong>q</strong> (stoppen). In <em>[VS Code]</em> kunt u ook het voorbeeldbestand <em>[main.dart]</em> openen en op F5 drukken; het apparaat wordt dan geselecteerd in de statusbalk rechtsonder in het venster.</p>
+<p>Voorbeelden 22 tot en met 25 bevragen de JSON-servers van <em>[RdvMedecins]</em>: die moeten geïnstalleerd zijn en draaien, zoals uitgelegd in het hoofdstuk dat daaraan is gewijd.</p>
+<h2 id="15-inhoud-van-het-document">1.5. <span style="color: #2e74b5">Inhoud van het document</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Hoofdstuk</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Inhoud</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Voorbeelden</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Aan de slag</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Een Flutter-project, widgets, toestand (setState), gebeurtenissen, invoervelden, een reducer, validatie, Form en FormField, opmaak (intl)</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">01 t/m 09</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Widgets</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">parameters, functies als parameters, compositie (child, builders), levenscyclus, overgeërfde gegevens (InheritedWidget), herbruikbaar gedrag (mixins, animaties), bevestigingsdialoog</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">10 t/m 16</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Routing</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">go_router: routes, parameters, shell, redirects, guards</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">17 en 18</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Asynchrone verwerking en gedeelde toestand</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Future, Stream, timers, debounce, verlopen antwoorden, FutureBuilder, StreamBuilder, provider, shared_preferences</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">19 en 20</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Internationalisering</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Een applicatie in het Frans en het Engels</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">21</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De server, een blackbox</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Installatie van de JSON-server, de API ervan, curl-voorbeelden</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Communiceren met de server</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Het pakket http, het serveradres, de tokencookie, een toegangslaag tot de API, een view model, serverfouten</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">22–25</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Casus</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De Flutter-client voor de applicatie RdvMedecins</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Uitrol</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De gecompileerde webclient, aangeboden door de JSON-server; de Android-app</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-</div></td></tr></table>
+
+<p>Elk voorbeeld wordt gepresenteerd met de volledige code, regel voor regel van commentaar voorzien, en schermafbeeldingen van de uitvoering. De code zelf is uitgebreid van commentaar voorzien: dit commentaar maakt deel uit van de cursus.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

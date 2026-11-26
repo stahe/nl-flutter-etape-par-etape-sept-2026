@@ -1,0 +1,1945 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het mobiele framework [Flutter]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026/asynchrone-verwerking-en-gedeelde-toestand.html">
+      
+      
+        <link rel="prev" href="routering.html">
+      
+      
+        <link rel="next" href="internationalisering.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>6. Asynchrone verwerking en gedeelde toestand - Stapsgewijze inleiding tot het mobiele framework [Flutter]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het mobiele framework [Flutter]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-asynchrone-verwerking-en-gedeelde-toestand" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het mobiele framework [Flutter]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Asynchrone verwerking en gedeelde toestand
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het mobiele framework [Flutter]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-werkomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aan-de-slag-met-flutter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Aan de slag met Flutter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="widgets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Widgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="routering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Routering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Asynchrone verwerking en gedeelde toestand
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="asynchrone-verwerking-en-gedeelde-toestand.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Asynchrone verwerking en gedeelde toestand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-voorbeeld-19-future-stream-en-timers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Voorbeeld 19: Future, Stream en timers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-voorbeeld-20-een-gedeelde-toestand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Voorbeeld 20: een gedeelde toestand
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2. Voorbeeld 20: een gedeelde toestand">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-de-winkelwagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1. De winkelwagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-voorkeuren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2. Voorkeuren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-de-widgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.3. De widgets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#624-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.4. De applicatie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-rdvmedecins-server-een-blackbox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. De RdvMedecins-server, een blackbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="communiceren-met-de-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Communiceren met de server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-flutter-client-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de Flutter-client voor de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uitrol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Uitrol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-asynchrone-verwerking-en-gedeelde-toestand">6. <span style="color: #2e74b5">Asynchrone verwerking en gedeelde toestand</span></h1>
+<h2 id="61-voorbeeld-19-future-stream-en-timers">6.1. <span style="color: #2e74b5">Voorbeeld 19: Future, Stream en timers</span></h2>
+<p>Veel dingen gebeuren „later”: tikken van een timer, toetsaanslagen, het antwoord van een server. <em>[Dart]</em> heeft hiervoor twee types, die tot de kern van de taal behoren:</p>
+<ul>
+  <li><i>[Future&lt;T&gt;]</i>: ÉÉN waarde, later (het antwoord van een server, een keuze in een venster);
+  </li>
+  <li><i>[Stream&lt;T&gt;]</i>: een REEKS waarden in de tijd (tikken, berichten, gps-posities...).
+  </li>
+</ul>
+
+<p><em>[Flutter]</em> heeft een widget om elk van beide te tonen, die opnieuw wordt opgebouwd wanneer er een waarde binnenkomt: <em>[FutureBuilder]</em> en <em>[StreamBuilder]</em>. En voor wat na een vertraging moet gebeuren: <em>[Timer]</em>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">  1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">  2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">  3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">  4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">  5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">  6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">  7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">  8</a></span>
+<span class="normal"><a href="#__codelineno-0-9">  9</a></span>
+<span class="normal"><a href="#__codelineno-0-10"> 10</a></span>
+<span class="normal"><a href="#__codelineno-0-11"> 11</a></span>
+<span class="normal"><a href="#__codelineno-0-12"> 12</a></span>
+<span class="normal"><a href="#__codelineno-0-13"> 13</a></span>
+<span class="normal"><a href="#__codelineno-0-14"> 14</a></span>
+<span class="normal"><a href="#__codelineno-0-15"> 15</a></span>
+<span class="normal"><a href="#__codelineno-0-16"> 16</a></span>
+<span class="normal"><a href="#__codelineno-0-17"> 17</a></span>
+<span class="normal"><a href="#__codelineno-0-18"> 18</a></span>
+<span class="normal"><a href="#__codelineno-0-19"> 19</a></span>
+<span class="normal"><a href="#__codelineno-0-20"> 20</a></span>
+<span class="normal"><a href="#__codelineno-0-21"> 21</a></span>
+<span class="normal"><a href="#__codelineno-0-22"> 22</a></span>
+<span class="normal"><a href="#__codelineno-0-23"> 23</a></span>
+<span class="normal"><a href="#__codelineno-0-24"> 24</a></span>
+<span class="normal"><a href="#__codelineno-0-25"> 25</a></span>
+<span class="normal"><a href="#__codelineno-0-26"> 26</a></span>
+<span class="normal"><a href="#__codelineno-0-27"> 27</a></span>
+<span class="normal"><a href="#__codelineno-0-28"> 28</a></span>
+<span class="normal"><a href="#__codelineno-0-29"> 29</a></span>
+<span class="normal"><a href="#__codelineno-0-30"> 30</a></span>
+<span class="normal"><a href="#__codelineno-0-31"> 31</a></span>
+<span class="normal"><a href="#__codelineno-0-32"> 32</a></span>
+<span class="normal"><a href="#__codelineno-0-33"> 33</a></span>
+<span class="normal"><a href="#__codelineno-0-34"> 34</a></span>
+<span class="normal"><a href="#__codelineno-0-35"> 35</a></span>
+<span class="normal"><a href="#__codelineno-0-36"> 36</a></span>
+<span class="normal"><a href="#__codelineno-0-37"> 37</a></span>
+<span class="normal"><a href="#__codelineno-0-38"> 38</a></span>
+<span class="normal"><a href="#__codelineno-0-39"> 39</a></span>
+<span class="normal"><a href="#__codelineno-0-40"> 40</a></span>
+<span class="normal"><a href="#__codelineno-0-41"> 41</a></span>
+<span class="normal"><a href="#__codelineno-0-42"> 42</a></span>
+<span class="normal"><a href="#__codelineno-0-43"> 43</a></span>
+<span class="normal"><a href="#__codelineno-0-44"> 44</a></span>
+<span class="normal"><a href="#__codelineno-0-45"> 45</a></span>
+<span class="normal"><a href="#__codelineno-0-46"> 46</a></span>
+<span class="normal"><a href="#__codelineno-0-47"> 47</a></span>
+<span class="normal"><a href="#__codelineno-0-48"> 48</a></span>
+<span class="normal"><a href="#__codelineno-0-49"> 49</a></span>
+<span class="normal"><a href="#__codelineno-0-50"> 50</a></span>
+<span class="normal"><a href="#__codelineno-0-51"> 51</a></span>
+<span class="normal"><a href="#__codelineno-0-52"> 52</a></span>
+<span class="normal"><a href="#__codelineno-0-53"> 53</a></span>
+<span class="normal"><a href="#__codelineno-0-54"> 54</a></span>
+<span class="normal"><a href="#__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#__codelineno-0-175">175</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="c1">// lib/ex19_asynchronous/main.dart - Future, Stream, timers</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1">// -------------------------------------------------------------------------</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="c1">// Veel dingen gebeuren "later": de tikken van een timer, de</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="c1">// toetsaanslagen, het antwoord van een server. Dart heeft hiervoor twee types,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="c1">// die de kern van de taal vormen:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="c1">//   - Future&lt;T&gt;: ÉÉN waarde, later (het antwoord van een server);</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="c1">//   - Stream&lt;T&gt;: een REEKS waarden, in de tijd (tikken,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="c1">//     berichten...).</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c1">// Flutter heeft voor elk een widget om het te tonen, die opnieuw wordt opgebouwd als er een</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="c1">// waarde aankomt: FutureBuilder en StreamBuilder.</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="c1">// En voor wat na een vertraging moet gebeuren: Timer (dart:async).</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="k">import</span><span class="w"> </span><span class="s1">'dart:async'</span><span class="p">;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="k">import</span><span class="w"> </span><span class="s1">'dart:math'</span><span class="p">;</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="k">const</span><span class="w"> </span><span class="n">doctors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'Marie PELISSIER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Paul TATOU'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Sophie DUPONT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Jacques DURAND'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Martine PELLETIER'</span><span class="p">];</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="kd">final</span><span class="w"> </span><span class="n">_random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Random</span><span class="p">();</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="c1">// een gesimuleerde "server": het antwoord (een Future) komt aan na een willekeurige vertraging</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="n">Future</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">search</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="p">.</span><span class="n">delayed</span><span class="p">(</span><span class="n">Duration</span><span class="p">(</span><span class="nl">milliseconds:</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">_random</span><span class="p">.</span><span class="n">nextInt</span><span class="p">(</span><span class="m">600</span><span class="p">)));</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">doctors</span><span class="p">.</span><span class="n">where</span><span class="p">((</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">toLowerCase</span><span class="p">().</span><span class="n">contains</span><span class="p">(</span><span class="n">text</span><span class="p">)).</span><span class="n">toList</span><span class="p">();</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="p">}</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="c1">// 1. een Stream die door een "async*"-functie wordt geproduceerd: elke yield STUURT een</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="c1">// waarde naar wie naar de Stream luistert</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="n">Stream</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">countdown</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="o">*</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start</span><span class="p">;</span><span class="w"> </span><span class="n">remaining</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="n">remaining</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="w">    </span><span class="kd">yield</span><span class="w"> </span><span class="n">remaining</span><span class="p">;</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">remaining</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="p">.</span><span class="n">delayed</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">1</span><span class="p">));</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="p">}</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37"></a>
+<a id="__codelineno-0-38" name="__codelineno-0-38"></a><span class="kt">String</span><span class="w"> </span><span class="n">currentTime</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">now</span><span class="p">().</span><span class="n">toString</span><span class="p">().</span><span class="n">substring</span><span class="p">(</span><span class="m">11</span><span class="p">,</span><span class="w"> </span><span class="m">19</span><span class="p">);</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39"></a>
+<a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="w">    </span><span class="n">MaterialApp</span><span class="p">(</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="w">      </span><span class="nl">debugShowCheckedModeBanner:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="w">      </span><span class="nl">theme:</span><span class="w"> </span><span class="n">ThemeData</span><span class="p">(</span><span class="nl">colorSchemeSeed:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">indigo</span><span class="p">),</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="w">      </span><span class="nl">home:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AsynchronousPage</span><span class="p">(),</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="w">    </span><span class="p">),</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48"></a><span class="p">}</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49"></a>
+<a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="kd">class</span><span class="w"> </span><span class="nc">AsynchronousPage</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">AsynchronousPage</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52"></a>
+<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54"></a><span class="w">  </span><span class="n">State</span><span class="o">&lt;</span><span class="n">AsynchronousPage</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createState</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_AsynchronousPageState</span><span class="p">();</span>
+<a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="p">}</span>
+<a id="__codelineno-0-56" name="__codelineno-0-56"></a>
+<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="kd">class</span><span class="w"> </span><span class="nc">_AsynchronousPageState</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="n">AsynchronousPage</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<a id="__codelineno-0-59" name="__codelineno-0-59"></a><span class="w">  </span><span class="c1">// de Stream en de Future worden EENMALIG gemaakt (en niet bij elke build:</span>
+<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="w">  </span><span class="c1">// elke aanroep van build zou de aftelling opnieuw starten!)</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Stream</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_countdown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">countdown</span><span class="p">(</span><span class="m">20</span><span class="p">);</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="w">  </span><span class="c1">// 3. een Future die na één seconde wordt voltooid</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Future</span><span class="p">.</span><span class="n">delayed</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'three (one second later)'</span><span class="p">);</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64"></a>
+<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="w">  </span><span class="c1">// 2. zoeken tijdens het typen</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="w">  </span><span class="n">Timer</span><span class="o">?</span><span class="w"> </span><span class="n">_debounce</span><span class="p">;</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">_requestNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// het nummer van de LAATSTE gestarte zoekopdracht</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<a id="__codelineno-0-69" name="__codelineno-0-69"></a>
+<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">_trace</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_log</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'</span><span class="si">${</span><span class="n">currentTime</span><span class="p">()</span><span class="si">}</span><span class="s1"> </span><span class="si">$</span><span class="n">message</span><span class="s1">'</span><span class="p">));</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71"></a>
+<a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="w">  </span><span class="c1">// bij elke toetsaanslag aangeroepen</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">_onInput</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="w">    </span><span class="c1">// de DEBOUNCE: elke toetsaanslag annuleert de timer van de vorige</span>
+<a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="w">    </span><span class="c1">// toetsaanslag; de zoekopdracht start pas na 400 ms zonder toetsaanslag</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76"></a><span class="w">    </span><span class="n">_debounce</span><span class="o">?</span><span class="p">.</span><span class="n">cancel</span><span class="p">();</span>
+<a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="w">    </span><span class="n">_debounce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Timer</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">milliseconds:</span><span class="w"> </span><span class="m">400</span><span class="p">),</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_launch</span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">trim</span><span class="p">().</span><span class="n">toLowerCase</span><span class="p">()));</span>
+<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-79" name="__codelineno-0-79"></a>
+<a id="__codelineno-0-80" name="__codelineno-0-80"></a><span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_launch</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81"></a><span class="w">    </span><span class="c1">// minder dan twee letters: geen zoekopdracht, geen resultaat</span>
+<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-83" name="__codelineno-0-83"></a><span class="w">      </span><span class="n">_requestNumber</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="c1">// een nog verwacht antwoord wordt genegeerd</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="w">      </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]);</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="w">    </span><span class="c1">// "verouderd": een antwoord dat aankomt NADAT er een andere zoekopdracht is</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="w">    </span><span class="c1">// gestart, moet worden genegeerd (anders zou het trage antwoord van een oude</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="w">    </span><span class="c1">// zoekopdracht dat van de nieuwe overschrijven)</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">++</span><span class="n">_requestNumber</span><span class="p">;</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91"></a><span class="w">    </span><span class="n">_trace</span><span class="p">(</span><span class="s1">'search sent: "</span><span class="si">$</span><span class="n">text</span><span class="s1">"'</span><span class="p">);</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">search</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">_requestNumber</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="w">      </span><span class="n">_trace</span><span class="p">(</span><span class="s1">'response ignored (stale): "</span><span class="si">$</span><span class="n">text</span><span class="s1">"'</span><span class="p">);</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="w">    </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">found</span><span class="p">);</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-100" name="__codelineno-0-100"></a>
+<a id="__codelineno-0-101" name="__codelineno-0-101"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-0-102" name="__codelineno-0-102"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">dispose</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103"></a><span class="w">    </span><span class="n">_debounce</span><span class="o">?</span><span class="p">.</span><span class="n">cancel</span><span class="p">();</span>
+<a id="__codelineno-0-104" name="__codelineno-0-104"></a><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="n">dispose</span><span class="p">();</span>
+<a id="__codelineno-0-105" name="__codelineno-0-105"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-106" name="__codelineno-0-106"></a>
+<a id="__codelineno-0-107" name="__codelineno-0-107"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-0-108" name="__codelineno-0-108"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">titleStyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Theme</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">textTheme</span><span class="p">.</span><span class="n">titleSmall</span><span class="p">;</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span>
+<a id="__codelineno-0-111" name="__codelineno-0-111"></a><span class="w">      </span><span class="nl">appBar:</span><span class="w"> </span><span class="n">AppBar</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Example 19 - asynchrony'</span><span class="p">)),</span>
+<a id="__codelineno-0-112" name="__codelineno-0-112"></a><span class="w">      </span><span class="nl">body:</span><span class="w"> </span><span class="n">ListView</span><span class="p">(</span>
+<a id="__codelineno-0-113" name="__codelineno-0-113"></a><span class="w">        </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">16</span><span class="p">),</span>
+<a id="__codelineno-0-114" name="__codelineno-0-114"></a><span class="w">        </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-115" name="__codelineno-0-115"></a><span class="w">          </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-0-116" name="__codelineno-0-116"></a><span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-0-117" name="__codelineno-0-117"></a><span class="w">              </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-0-118" name="__codelineno-0-118"></a><span class="w">              </span><span class="nl">child:</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<a id="__codelineno-0-119" name="__codelineno-0-119"></a><span class="w">                </span><span class="nl">crossAxisAlignment:</span><span class="w"> </span><span class="n">CrossAxisAlignment</span><span class="p">.</span><span class="n">start</span><span class="p">,</span>
+<a id="__codelineno-0-120" name="__codelineno-0-120"></a><span class="w">                </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-121" name="__codelineno-0-121"></a><span class="w">                  </span><span class="n">Text</span><span class="p">(</span><span class="s1">'A countdown (a Stream and StreamBuilder)'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">titleStyle</span><span class="p">),</span>
+<a id="__codelineno-0-122" name="__codelineno-0-122"></a><span class="w">                  </span><span class="c1">// StreamBuilder: bouwt zijn inhoud opnieuw op bij elke waarde van de Stream;</span>
+<a id="__codelineno-0-123" name="__codelineno-0-123"></a><span class="w">                  </span><span class="c1">// snapshot.data: de laatst ontvangen waarde (null vóór de eerste)</span>
+<a id="__codelineno-0-124" name="__codelineno-0-124"></a><span class="w">                  </span><span class="n">StreamBuilder</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-0-125" name="__codelineno-0-125"></a><span class="w">                    </span><span class="nl">stream:</span><span class="w"> </span><span class="n">_countdown</span><span class="p">,</span>
+<a id="__codelineno-0-126" name="__codelineno-0-126"></a><span class="w">                    </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">snapshot</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<a id="__codelineno-0-127" name="__codelineno-0-127"></a><span class="w">                        </span><span class="n">Text</span><span class="p">(</span><span class="n">snapshot</span><span class="p">.</span><span class="n">hasData</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'</span><span class="si">${</span><span class="n">snapshot</span><span class="p">.</span><span class="n">data</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'...'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">Theme</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">textTheme</span><span class="p">.</span><span class="n">displaySmall</span><span class="p">),</span>
+<a id="__codelineno-0-128" name="__codelineno-0-128"></a><span class="w">                  </span><span class="p">),</span>
+<a id="__codelineno-0-129" name="__codelineno-0-129"></a><span class="w">                </span><span class="p">],</span>
+<a id="__codelineno-0-130" name="__codelineno-0-130"></a><span class="w">              </span><span class="p">),</span>
+<a id="__codelineno-0-131" name="__codelineno-0-131"></a><span class="w">            </span><span class="p">),</span>
+<a id="__codelineno-0-132" name="__codelineno-0-132"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-0-133" name="__codelineno-0-133"></a><span class="w">          </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-0-134" name="__codelineno-0-134"></a><span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-0-135" name="__codelineno-0-135"></a><span class="w">              </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-0-136" name="__codelineno-0-136"></a><span class="w">              </span><span class="nl">child:</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<a id="__codelineno-0-137" name="__codelineno-0-137"></a><span class="w">                </span><span class="nl">crossAxisAlignment:</span><span class="w"> </span><span class="n">CrossAxisAlignment</span><span class="p">.</span><span class="n">start</span><span class="p">,</span>
+<a id="__codelineno-0-138" name="__codelineno-0-138"></a><span class="w">                </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-139" name="__codelineno-0-139"></a><span class="w">                  </span><span class="n">Text</span><span class="p">(</span><span class="s1">'A search as you type (debounce, stale responses)'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">titleStyle</span><span class="p">),</span>
+<a id="__codelineno-0-140" name="__codelineno-0-140"></a><span class="w">                  </span><span class="n">TextField</span><span class="p">(</span>
+<a id="__codelineno-0-141" name="__codelineno-0-141"></a><span class="w">                    </span><span class="nl">decoration:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">InputDecoration</span><span class="p">(</span><span class="nl">hintText:</span><span class="w"> </span><span class="s1">'at least two letters: pel, dur...'</span><span class="p">),</span>
+<a id="__codelineno-0-142" name="__codelineno-0-142"></a><span class="w">                    </span><span class="nl">onChanged:</span><span class="w"> </span><span class="n">_onInput</span><span class="p">,</span>
+<a id="__codelineno-0-143" name="__codelineno-0-143"></a><span class="w">                  </span><span class="p">),</span>
+<a id="__codelineno-0-144" name="__codelineno-0-144"></a><span class="w">                  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">_results</span><span class="p">)</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'• </span><span class="si">$</span><span class="n">r</span><span class="s1">'</span><span class="p">),</span>
+<a id="__codelineno-0-145" name="__codelineno-0-145"></a><span class="w">                  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_results</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'no result'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">grey</span><span class="p">)),</span>
+<a id="__codelineno-0-146" name="__codelineno-0-146"></a><span class="w">                </span><span class="p">],</span>
+<a id="__codelineno-0-147" name="__codelineno-0-147"></a><span class="w">              </span><span class="p">),</span>
+<a id="__codelineno-0-148" name="__codelineno-0-148"></a><span class="w">            </span><span class="p">),</span>
+<a id="__codelineno-0-149" name="__codelineno-0-149"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-0-150" name="__codelineno-0-150"></a><span class="w">          </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-0-151" name="__codelineno-0-151"></a><span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-0-152" name="__codelineno-0-152"></a><span class="w">              </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-0-153" name="__codelineno-0-153"></a><span class="w">              </span><span class="nl">child:</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<a id="__codelineno-0-154" name="__codelineno-0-154"></a><span class="w">                </span><span class="nl">crossAxisAlignment:</span><span class="w"> </span><span class="n">CrossAxisAlignment</span><span class="p">.</span><span class="n">start</span><span class="p">,</span>
+<a id="__codelineno-0-155" name="__codelineno-0-155"></a><span class="w">                </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-156" name="__codelineno-0-156"></a><span class="w">                  </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Waiting for a Future (FutureBuilder)'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">titleStyle</span><span class="p">),</span>
+<a id="__codelineno-0-157" name="__codelineno-0-157"></a><span class="w">                  </span><span class="c1">// zolang de Future niet voltooid is: de wachtinhoud</span>
+<a id="__codelineno-0-158" name="__codelineno-0-158"></a><span class="w">                  </span><span class="n">FutureBuilder</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-0-159" name="__codelineno-0-159"></a><span class="w">                    </span><span class="nl">future:</span><span class="w"> </span><span class="n">_message</span><span class="p">,</span>
+<a id="__codelineno-0-160" name="__codelineno-0-160"></a><span class="w">                    </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">snapshot</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">snapshot</span><span class="p">.</span><span class="n">connectionState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-161" name="__codelineno-0-161"></a><span class="w">                      </span><span class="n">ConnectionState</span><span class="p">.</span><span class="n">done</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'received: </span><span class="si">${</span><span class="n">snapshot</span><span class="p">.</span><span class="n">data</span><span class="si">}</span><span class="s1">'</span><span class="p">),</span>
+<a id="__codelineno-0-162" name="__codelineno-0-162"></a><span class="w">                      </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'waiting...'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">grey</span><span class="p">)),</span>
+<a id="__codelineno-0-163" name="__codelineno-0-163"></a><span class="w">                    </span><span class="p">},</span>
+<a id="__codelineno-0-164" name="__codelineno-0-164"></a><span class="w">                  </span><span class="p">),</span>
+<a id="__codelineno-0-165" name="__codelineno-0-165"></a><span class="w">                </span><span class="p">],</span>
+<a id="__codelineno-0-166" name="__codelineno-0-166"></a><span class="w">              </span><span class="p">),</span>
+<a id="__codelineno-0-167" name="__codelineno-0-167"></a><span class="w">            </span><span class="p">),</span>
+<a id="__codelineno-0-168" name="__codelineno-0-168"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-0-169" name="__codelineno-0-169"></a><span class="w">          </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Log'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">titleStyle</span><span class="p">),</span>
+<a id="__codelineno-0-170" name="__codelineno-0-170"></a><span class="w">          </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">_log</span><span class="p">.</span><span class="n">indexed</span><span class="p">)</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">${</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="si">}</span><span class="s1">. </span><span class="si">$</span><span class="n">line</span><span class="s1">'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="nl">fontSize:</span><span class="w"> </span><span class="m">12</span><span class="p">)),</span>
+<a id="__codelineno-0-171" name="__codelineno-0-171"></a><span class="w">        </span><span class="p">],</span>
+<a id="__codelineno-0-172" name="__codelineno-0-172"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-0-173" name="__codelineno-0-173"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-0-174" name="__codelineno-0-174"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-175" name="__codelineno-0-175"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>regels 24–26: een gesimuleerde „server”: een <i><b>[async]</b></i> functie waarvan het antwoord (een <i>[Future]</i>) na een willekeurige vertraging binnenkomt. <i><b>[await Future&lt;void&gt;.delayed(...)] </b></i>wacht op deze vertraging zonder de applicatie te blokkeren;
+  </li>
+  <li>regels 31–34: een <i>[Stream] </i>die wordt gegenereerd door een <i><b>[async*] </b></i>-functie (met een sterretje): een asynchrone <b>generator</b>. Elke <i><b>[yield] </b></i>stuurt een waarde naar wie naar de <i>[Stream]</i> luistert; tussen twee waarden wacht de functie een seconde;
+  </li>
+  <li>regels 61–63: de <i>[Stream] </i>en de <i>[Future] </i>worden EENMALIG gemaakt, in velden van het object <i>[State]</i>, en niet in <i><b>[build]: bij elke herbouw</b></i> zou het aftellen opnieuw beginnen! Dit is de meest voorkomende fout bij <i>[FutureBuilder] </i>en <i>[StreamBuilder]</i>;
+  </li>
+  <li>regels 66–68: de status van het zoeken terwijl de gebruiker typt: een timer, het nummer van de laatst gestarte zoekopdracht en de resultaten;
+  </li>
+  <li>regels 73–77: debouncing: het programma wacht tot de gebruiker even stopt voordat het de server bevraagt, in plaats van bij elke toetsaanslag een verzoek te sturen. Elke toetsaanslag zet de timer van de vorige toetsaanslag terug (<i><b>[cancel()]</b></i>) en start een nieuwe: het zoeken wordt pas gestart na 400 milliseconden zonder toetsaanslag;
+  </li>
+  <li>Regels 80–98: het zoeken. Een „verouderd” antwoord (een antwoord dat binnenkomt NADAT er een andere zoekopdracht is gestart) moet worden genegeerd: anders zou het trage antwoord van een oude zoekopdracht dat van de nieuwe overschrijven. Elke zoekopdracht krijgt een nummer (<i><b>[++_requestNumber]</b></i>); wanneer het antwoord binnenkomt en dit niet meer het nummer van de meest recente zoekopdracht is, wordt het genegeerd. <i><b>[if (!mounted) return;]</b></i>: het scherm kan tijdens het wachten zijn verdwenen;
+  </li>
+  <li>regels 102–104: de timer wordt gestopt als het scherm verdwijnt;
+  </li>
+  <li>regels 124–127: <i>[StreamBuilder] </i>luistert naar de <i>[Stream] </i>en bouwt zijn inhoud bij elke nieuwe waarde opnieuw op. <i><b>[builder] </b></i>ontvangt een snapshot ([snapshot], een [AsyncSnapshot]): [snapshot.hasData], [snapshot.data] (de laatst ontvangen waarde), [snapshot.hasError], [snapshot.connectionState]. Wanneer de widget verdwijnt, zegt <i>[StreamBuilder] </i>zichzelf uit;
+  </li>
+  <li>regels 158–162: <i>[FutureBuilder] </i>wacht op de <i>[Future]</i>: tot deze klaar is, de tijdelijke inhoud; daarna de waarde ervan. <i><b>[switch] </b></i>op <i><b>[snapshot.connectionState] </b></i>kiest tussen beide.
+  </li>
+</ul>
+
+<p>We typen snel „p”, „pe”, „pel”: er wordt maar één zoekopdracht verzonden. Daarna „du”, gevolgd door „dup” vóór het antwoord: het antwoord op „du” komt te laat binnen en wordt genegeerd als „dup” al zijn antwoord heeft gekregen:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000001000004380000092481081F7E.png" width="280" height="606" style="display:inline-block; margin:4px;width:7.4cm;height:16.034cm;" class="odt-zoomable" data-zoom-src="images/10000001000004380000092481081F7E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000001000004380000092401CE489B.png" width="280" height="606" style="display:inline-block; margin:4px;width:7.4cm;height:16.034cm;" class="odt-zoomable" data-zoom-src="images/10000001000004380000092401CE489B.png" /></td></tr></table>
+
+<p>In <em>[JavaScript]</em> schrijft u hetzelfde met promises en timers; <em>[Angular]</em> voegt de „observables” van <em>[RxJS]</em> toe. In <em>[Dart]</em> zitten <em>[Future]</em> en <em>[Stream]</em> in de basisbibliotheek, en <strong><em>[async]</em></strong>, <strong><em>[await]</em></strong>, <strong><em>[async*]</em></strong>, <strong><em>[yield]</em></strong> en <strong><em>[await for]</em></strong> in de taal zelf: daarom heeft <em>[Flutter]</em> geen bibliotheek nodig voor asynchrone bewerkingen.</p>
+<h2 id="62-voorbeeld-20-een-gedeelde-toestand">6.2. <span style="color: #2e74b5">Voorbeeld 20: een gedeelde toestand</span></h2>
+<p>Dezelfde vraag als in de vorige lessen: wat zijn de „bereiken” voor de gegevens van een applicatie?</p>
+<ul>
+  <li>De <b>lokale</b> toestand van een widget verdwijnt wanneer de widget wordt verwijderd;
+  </li>
+  <li>de toestand van <b>een </b>„store” wordt door alle widgets gedeeld en overleeft hun verwijdering… maar niet het afsluiten van de applicatie;
+  </li>
+  <li>toestand die <b>op het apparaat </b>is opgeslagen, overleeft het afsluiten van de applicatie.
+  </li>
+</ul>
+
+<h3 id="621-de-winkelwagen">6.2.1. <span style="color: #1f4d78">De winkelwagen</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span>
+<span class="normal"><a href="#__codelineno-1-21">21</a></span>
+<span class="normal"><a href="#__codelineno-1-22">22</a></span>
+<span class="normal"><a href="#__codelineno-1-23">23</a></span>
+<span class="normal"><a href="#__codelineno-1-24">24</a></span>
+<span class="normal"><a href="#__codelineno-1-25">25</a></span>
+<span class="normal"><a href="#__codelineno-1-26">26</a></span>
+<span class="normal"><a href="#__codelineno-1-27">27</a></span>
+<span class="normal"><a href="#__codelineno-1-28">28</a></span>
+<span class="normal"><a href="#__codelineno-1-29">29</a></span>
+<span class="normal"><a href="#__codelineno-1-30">30</a></span>
+<span class="normal"><a href="#__codelineno-1-31">31</a></span>
+<span class="normal"><a href="#__codelineno-1-32">32</a></span>
+<span class="normal"><a href="#__codelineno-1-33">33</a></span>
+<span class="normal"><a href="#__codelineno-1-34">34</a></span>
+<span class="normal"><a href="#__codelineno-1-35">35</a></span>
+<span class="normal"><a href="#__codelineno-1-36">36</a></span>
+<span class="normal"><a href="#__codelineno-1-37">37</a></span>
+<span class="normal"><a href="#__codelineno-1-38">38</a></span>
+<span class="normal"><a href="#__codelineno-1-39">39</a></span>
+<span class="normal"><a href="#__codelineno-1-40">40</a></span>
+<span class="normal"><a href="#__codelineno-1-41">41</a></span>
+<span class="normal"><a href="#__codelineno-1-42">42</a></span>
+<span class="normal"><a href="#__codelineno-1-43">43</a></span>
+<span class="normal"><a href="#__codelineno-1-44">44</a></span>
+<span class="normal"><a href="#__codelineno-1-45">45</a></span>
+<span class="normal"><a href="#__codelineno-1-46">46</a></span>
+<span class="normal"><a href="#__codelineno-1-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="c1">// lib/ex20_shared_state/stores/cart.dart - een GEDEELDE TOESTAND, met provider</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="c1">// -------------------------------------------------------------------------</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="c1">// Een "store" is een toestand die BUITEN de schermen leeft, in een ENKELE</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="c1">// instantie, gedeeld door iedereen die hem leest. Voorbeeld 14 deed dit</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="c1">// met de hand (InheritedNotifier); het pakket provider, het meest gebruikte</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="c1">// met Flutter (en aanbevolen door de documentatie ervan), doet hetzelfde</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="c1">// in één regel:</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="c1">//</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="c1">//     ChangeNotifierProvider(create: (_) =&gt; Cart(), child: ...)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="c1">//</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="c1">// De store is een gewone ChangeNotifier. Gebruikelijke indeling:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="c1">//   - de TOESTAND: PRIVÉgegevens (_items);</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="c1">//   - de ACTIES: methoden, de enige die de toestand wijzigen, en die eindigen</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="c1">//     met notifyListeners();</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="c1">//   - de berekende waarden: getters.</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="c1">// Een widget krijgt er toegang toe via zijn context:</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="c1">//   - context.watch&lt;Cart&gt;()  : lezen EN abonneren (bij elke wijziging opnieuw opgebouwd);</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="c1">//   - context.read&lt;Cart&gt;()   : lezen zonder te abonneren (om een actie aan te roepen);</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="c1">//   - context.select&lt;Cart, int&gt;((p) =&gt; p.count) : abonneren op ÉÉN waarde:</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="c1">//     alleen opnieuw opgebouwd als DEZE waarde verandert.</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="c1">// De store leeft zolang zijn provider leeft: hij overleeft het verwijderen van een</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="c1">// scherm... maar niet het stoppen van de applicatie.</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a>
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/foundation.dart'</span><span class="p">;</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27"></a>
+<a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="kd">typedef</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">({</span><span class="kt">String</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">});</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29"></a>
+<a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="kd">class</span><span class="w"> </span><span class="nc">Cart</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Item</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32"></a>
+<a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="w">  </span><span class="c1">// een NIET-WIJZIGBARE weergave van de lijst: alleen de acties wijzigen haar</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34"></a><span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Item</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="n">unmodifiable</span><span class="p">(</span><span class="n">_items</span><span class="p">);</span>
+<a id="__codelineno-1-35" name="__codelineno-1-35"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_items</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36"></a><span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_items</span><span class="p">.</span><span class="n">fold</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">price</span><span class="p">);</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37"></a>
+<a id="__codelineno-1-38" name="__codelineno-1-38"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39"></a><span class="w">    </span><span class="n">_items</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">item</span><span class="p">);</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40"></a><span class="w">    </span><span class="n">notifyListeners</span><span class="p">();</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42"></a>
+<a id="__codelineno-1-43" name="__codelineno-1-43"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">clear</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-44" name="__codelineno-1-44"></a><span class="w">    </span><span class="n">_items</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+<a id="__codelineno-1-45" name="__codelineno-1-45"></a><span class="w">    </span><span class="n">notifyListeners</span><span class="p">();</span>
+<a id="__codelineno-1-46" name="__codelineno-1-46"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-47" name="__codelineno-1-47"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><em>Een</em> store is een toestand die zich over meerdere schermen uitstrekt en als één enkele instantie bestaat die wordt gedeeld door allen die erbij komen. Voorbeeld 14 heeft dit handmatig geïmplementeerd. Het pakket <em>[provider]</em>, het meest gebruikte pakket naast <em>[Flutter]</em> (en het pakket dat in de documentatie ervan wordt aanbevolen), doet hetzelfde in één regel: <strong><em>[ChangeNotifierProvider(create: (_) =&gt; Cart(), child: ...)]</em></strong>.</p>
+<ul>
+  <li>Regel 31: <b>de toestand</b>: privégegevens;
+  </li>
+  <li>regels 34–36: <b>berekende waarden</b>: getters. <i><b>[List.unmodifiable]</b></i>: een alleen-lezenweergave van de lijst; alleen acties kunnen die wijzigen;
+  </li>
+  <li>regels 38–45: de <b>acties</b>: methoden—de enige die de toestand wijzigen—die eindigen met <i><b>[notifyListeners()]</b></i>.
+  </li>
+</ul>
+
+<h3 id="622-voorkeuren">6.2.2. <span style="color: #1f4d78">Voorkeuren</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span>
+<span class="normal"><a href="#__codelineno-2-25">25</a></span>
+<span class="normal"><a href="#__codelineno-2-26">26</a></span>
+<span class="normal"><a href="#__codelineno-2-27">27</a></span>
+<span class="normal"><a href="#__codelineno-2-28">28</a></span>
+<span class="normal"><a href="#__codelineno-2-29">29</a></span>
+<span class="normal"><a href="#__codelineno-2-30">30</a></span>
+<span class="normal"><a href="#__codelineno-2-31">31</a></span>
+<span class="normal"><a href="#__codelineno-2-32">32</a></span>
+<span class="normal"><a href="#__codelineno-2-33">33</a></span>
+<span class="normal"><a href="#__codelineno-2-34">34</a></span>
+<span class="normal"><a href="#__codelineno-2-35">35</a></span>
+<span class="normal"><a href="#__codelineno-2-36">36</a></span>
+<span class="normal"><a href="#__codelineno-2-37">37</a></span>
+<span class="normal"><a href="#__codelineno-2-38">38</a></span>
+<span class="normal"><a href="#__codelineno-2-39">39</a></span>
+<span class="normal"><a href="#__codelineno-2-40">40</a></span>
+<span class="normal"><a href="#__codelineno-2-41">41</a></span>
+<span class="normal"><a href="#__codelineno-2-42">42</a></span>
+<span class="normal"><a href="#__codelineno-2-43">43</a></span>
+<span class="normal"><a href="#__codelineno-2-44">44</a></span>
+<span class="normal"><a href="#__codelineno-2-45">45</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="c1">// lib/ex20_shared_state/stores/preferences.dart - een toestand die het stoppen overleeft</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="c1">// -------------------------------------------------------------------------</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="c1">// Om een gegeven het stoppen van de applicatie te laten overleven, moet het</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="c1">// OP HET APPARAAT worden opgeslagen. Het pakket shared_preferences biedt een klein woordenboek</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="c1">// sleutel -&gt; waarde (bool, int, double, String), specifiek voor de applicatie en</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="c1">// bewaard op het apparaat (op het web: in de localStorage van de browser).</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="c1">//   - bij het opstarten worden de opgeslagen waarden gelezen (main.dart);</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="c1">//   - bij elke wijziging worden ze opnieuw geschreven.</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="c1">// Sla er NOOIT gevoelige gegevens (wachtwoord, token) in op: ze worden</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="c1">// in leesbare tekst geschreven.</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/foundation.dart'</span><span class="p">;</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:shared_preferences/shared_preferences.dart'</span><span class="p">;</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="kd">class</span><span class="w"> </span><span class="nc">Preferences</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">_darkKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'example20.dark'</span><span class="p">;</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">_sizeKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'example20.size'</span><span class="p">;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">SharedPreferences</span><span class="w"> </span><span class="n">_storage</span><span class="p">;</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">_dark</span><span class="p">;</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">_size</span><span class="p">;</span><span class="w"> </span><span class="c1">// grootte van de tekst</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25"></a><span class="w">  </span><span class="c1">// de beginstoestand: wat het apparaat heeft opgeslagen, anders de standaardwaarden</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26"></a><span class="w">  </span><span class="n">Preferences</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">_storage</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">_dark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_storage</span><span class="p">.</span><span class="n">getBool</span><span class="p">(</span><span class="n">_darkKey</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28"></a><span class="w">      </span><span class="n">_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_storage</span><span class="p">.</span><span class="n">getDouble</span><span class="p">(</span><span class="n">_sizeKey</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="m">16</span><span class="p">;</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">dark</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_dark</span><span class="p">;</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31"></a><span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_size</span><span class="p">;</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32"></a>
+<a id="__codelineno-2-33" name="__codelineno-2-33"></a><span class="w">  </span><span class="c1">// één optionele benoemde parameter per voorkeur: alleen wat wordt opgegeven, verandert</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">({</span><span class="kt">bool</span><span class="o">?</span><span class="w"> </span><span class="n">dark</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">?</span><span class="w"> </span><span class="n">size</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dark</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36"></a><span class="w">      </span><span class="n">_dark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dark</span><span class="p">;</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37"></a><span class="w">      </span><span class="n">_storage</span><span class="p">.</span><span class="n">setBool</span><span class="p">(</span><span class="n">_darkKey</span><span class="p">,</span><span class="w"> </span><span class="n">dark</span><span class="p">);</span><span class="w"> </span><span class="c1">// schrijven op het apparaat</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40"></a><span class="w">      </span><span class="n">_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41"></a><span class="w">      </span><span class="n">_storage</span><span class="p">.</span><span class="n">setDouble</span><span class="p">(</span><span class="n">_sizeKey</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43"></a><span class="w">    </span><span class="n">notifyListeners</span><span class="p">();</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Om gegevens te laten voortbestaan nadat de applicatie is afgesloten, moeten ze op het apparaat worden opgeslagen. Het pakket <em>[shared_preferences]</em> biedt een klein sleutel-&gt;waardewoordenboek (<em>[bool]</em>, <em>[int]</em>, <em>[double]</em>, <em>[String]</em>), dat specifiek is voor de applicatie en op het apparaat wordt opgeslagen (op het web: in de <em>[localStorage]</em> van de browser).</p>
+<ul>
+  <li>Regel 21: de opslaggegevens, ontvangen bij het aanmaken;
+  </li>
+  <li>regels 26–28: de beginstoestand: wat het apparaat heeft opgeslagen, anders standaardwaarden. De velden worden geïnitialiseerd door de „initialisatielijst” van de constructor (na de dubbele punt), vóór de body;
+  </li>
+  <li>Regels 34–43: één actie, met optionele benoemde parameters: alleen de opgegeven waarden worden gewijzigd en ze worden meteen naar het apparaat geschreven (<i><b>[setBool]</b></i>, <i><b>[setDouble]</b></i>).
+  </li>
+</ul>
+
+<p>Sla hier NOOIT gevoelige gegevens (wachtwoorden, tokens) op: dergelijke gegevens worden als platte tekst weggeschreven. Hiervoor bestaat het pakket <em>[flutter_secure_storage]</em>, dat de kluis van het systeem gebruikt (<em>[Keystore]</em> van <em>[Android]</em>, <em>[Keychain]</em> van <em>[iOS]</em>).</p>
+<h3 id="623-de-widgets">6.2.3. <span style="color: #1f4d78">De widgets</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span>
+<span class="normal"><a href="#__codelineno-3-31">31</a></span>
+<span class="normal"><a href="#__codelineno-3-32">32</a></span>
+<span class="normal"><a href="#__codelineno-3-33">33</a></span>
+<span class="normal"><a href="#__codelineno-3-34">34</a></span>
+<span class="normal"><a href="#__codelineno-3-35">35</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1">// lib/ex20_shared_state/components/shop.dart - VOEGT toe aan de gedeelde winkelwagen</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:provider/provider.dart'</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="k">import</span><span class="w"> </span><span class="s1">'../stores/cart.dart'</span><span class="p">;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="k">const</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">Item</span><span class="o">&gt;</span><span class="p">[(</span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Consultation'</span><span class="p">,</span><span class="w"> </span><span class="nl">price:</span><span class="w"> </span><span class="m">30</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Vaccine'</span><span class="p">,</span><span class="w"> </span><span class="nl">price:</span><span class="w"> </span><span class="m">12.5</span><span class="p">)];</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="kd">class</span><span class="w"> </span><span class="nc">Shop</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">Shop</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="w">    </span><span class="c1">// read: we ROEPEN alleen een actie AAN; Shop wordt niet</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="w">    </span><span class="c1">// opnieuw opgebouwd als de winkelwagen verandert</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">cart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">read</span><span class="o">&lt;</span><span class="n">Cart</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="w">      </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="w">        </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="w">        </span><span class="nl">child:</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="w">          </span><span class="nl">crossAxisAlignment:</span><span class="w"> </span><span class="n">CrossAxisAlignment</span><span class="p">.</span><span class="n">start</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span class="w">          </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a><span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Shop'</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">Theme</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">textTheme</span><span class="p">.</span><span class="n">titleSmall</span><span class="p">),</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">products</span><span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a><span class="w">              </span><span class="n">TextButton</span><span class="p">.</span><span class="n">icon</span><span class="p">(</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a><span class="w">                </span><span class="nl">icon:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">add</span><span class="p">),</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a><span class="w">                </span><span class="nl">label:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="n">label</span><span class="si">}</span><span class="s1"> (</span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="n">price</span><span class="si">}</span><span class="s1"> €)'</span><span class="p">),</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a><span class="w">                </span><span class="nl">onPressed:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cart</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="w">              </span><span class="p">),</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a><span class="w">          </span><span class="p">],</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="w">        </span><span class="p">),</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>Regel 16: <i><b>[context.read&lt;Cart&gt;()] </b></i>leest de hierboven geleverde winkelwagen; ZONDER zich te abonneren: de store roept gewoon een actie aan; hij hoeft niet opnieuw te worden opgebouwd wanneer de winkelwagen verandert.
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span>
+<span class="normal"><a href="#__codelineno-4-29">29</a></span>
+<span class="normal"><a href="#__codelineno-4-30">30</a></span>
+<span class="normal"><a href="#__codelineno-4-31">31</a></span>
+<span class="normal"><a href="#__codelineno-4-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1">// lib/ex20_shared_state/components/cart_summary.dart - LEEST dezelfde winkelwagen</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:provider/provider.dart'</span><span class="p">;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="k">import</span><span class="w"> </span><span class="s1">'../stores/cart.dart'</span><span class="p">;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="kd">class</span><span class="w"> </span><span class="nc">CartSummary</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">CartSummary</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="w">    </span><span class="c1">// select: bouwt ALLEEN opnieuw op als het aantal of het totaal verandert</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">select</span><span class="o">&lt;</span><span class="n">Cart</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="p">((</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">select</span><span class="o">&lt;</span><span class="n">Cart</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="p">((</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">total</span><span class="p">);</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a><span class="w">      </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="w">        </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="w">        </span><span class="nl">child:</span><span class="w"> </span><span class="n">Row</span><span class="p">(</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="w">          </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">shopping_cart</span><span class="p">),</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="n">SizedBox</span><span class="p">(</span><span class="nl">width:</span><span class="w"> </span><span class="m">8</span><span class="p">),</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a><span class="w">            </span><span class="n">Expanded</span><span class="p">(</span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">$</span><span class="n">count</span><span class="s1"> item(s), </span><span class="si">$</span><span class="n">total</span><span class="s1"> €'</span><span class="p">)),</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="w">            </span><span class="n">TextButton</span><span class="p">(</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="w">              </span><span class="nl">onPressed:</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">read</span><span class="o">&lt;</span><span class="n">Cart</span><span class="o">&gt;</span><span class="p">().</span><span class="n">clear</span><span class="p">(),</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="w">              </span><span class="nl">child:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Clear'</span><span class="p">),</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="w">            </span><span class="p">),</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a><span class="w">          </span><span class="p">],</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a><span class="w">        </span><span class="p">),</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>Regels 13–14: <i><b>[context.select] </b></i>leest ÉÉN waarde van de winkelwagen en abonneert de widget op DIE waarde: hij wordt alleen opnieuw opgebouwd als die waarde verandert. <i><b>[context.watch&lt;Cart&gt;()] </b></i>zou de hele winkelwagen lezen en er een abonnement op nemen.
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1">// lib/ex20_shared_state/components/local_counter.dart - een LOKALE toestand, die met de widget verdwijnt</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="kd">class</span><span class="w"> </span><span class="nc">LocalCounter</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">title</span><span class="p">;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">LocalCounter</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">title</span><span class="p">});</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="w">  </span><span class="n">State</span><span class="o">&lt;</span><span class="n">LocalCounter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createState</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_LocalCounterState</span><span class="p">();</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="p">}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="kd">class</span><span class="w"> </span><span class="nc">_LocalCounterState</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="n">LocalCounter</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">_clicks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Card</span><span class="p">(</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="w">      </span><span class="nl">child:</span><span class="w"> </span><span class="n">ListTile</span><span class="p">(</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="w">        </span><span class="nl">title:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">widget</span><span class="p">.</span><span class="n">title</span><span class="p">),</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a><span class="w">        </span><span class="nl">trailing:</span><span class="w"> </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="nl">onPressed:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_clicks</span><span class="o">++</span><span class="p">),</span><span class="w"> </span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">$</span><span class="n">_clicks</span><span class="s1"> click(s)'</span><span class="p">)),</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Een <strong>lokale</strong> toestand die met de widget verdwijnt.</p>
+<h3 id="624-de-applicatie">6.2.4. <span style="color: #1f4d78">De applicatie</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">  1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">  2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">  3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">  4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">  5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">  6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">  7</a></span>
+<span class="normal"><a href="#__codelineno-6-8">  8</a></span>
+<span class="normal"><a href="#__codelineno-6-9">  9</a></span>
+<span class="normal"><a href="#__codelineno-6-10"> 10</a></span>
+<span class="normal"><a href="#__codelineno-6-11"> 11</a></span>
+<span class="normal"><a href="#__codelineno-6-12"> 12</a></span>
+<span class="normal"><a href="#__codelineno-6-13"> 13</a></span>
+<span class="normal"><a href="#__codelineno-6-14"> 14</a></span>
+<span class="normal"><a href="#__codelineno-6-15"> 15</a></span>
+<span class="normal"><a href="#__codelineno-6-16"> 16</a></span>
+<span class="normal"><a href="#__codelineno-6-17"> 17</a></span>
+<span class="normal"><a href="#__codelineno-6-18"> 18</a></span>
+<span class="normal"><a href="#__codelineno-6-19"> 19</a></span>
+<span class="normal"><a href="#__codelineno-6-20"> 20</a></span>
+<span class="normal"><a href="#__codelineno-6-21"> 21</a></span>
+<span class="normal"><a href="#__codelineno-6-22"> 22</a></span>
+<span class="normal"><a href="#__codelineno-6-23"> 23</a></span>
+<span class="normal"><a href="#__codelineno-6-24"> 24</a></span>
+<span class="normal"><a href="#__codelineno-6-25"> 25</a></span>
+<span class="normal"><a href="#__codelineno-6-26"> 26</a></span>
+<span class="normal"><a href="#__codelineno-6-27"> 27</a></span>
+<span class="normal"><a href="#__codelineno-6-28"> 28</a></span>
+<span class="normal"><a href="#__codelineno-6-29"> 29</a></span>
+<span class="normal"><a href="#__codelineno-6-30"> 30</a></span>
+<span class="normal"><a href="#__codelineno-6-31"> 31</a></span>
+<span class="normal"><a href="#__codelineno-6-32"> 32</a></span>
+<span class="normal"><a href="#__codelineno-6-33"> 33</a></span>
+<span class="normal"><a href="#__codelineno-6-34"> 34</a></span>
+<span class="normal"><a href="#__codelineno-6-35"> 35</a></span>
+<span class="normal"><a href="#__codelineno-6-36"> 36</a></span>
+<span class="normal"><a href="#__codelineno-6-37"> 37</a></span>
+<span class="normal"><a href="#__codelineno-6-38"> 38</a></span>
+<span class="normal"><a href="#__codelineno-6-39"> 39</a></span>
+<span class="normal"><a href="#__codelineno-6-40"> 40</a></span>
+<span class="normal"><a href="#__codelineno-6-41"> 41</a></span>
+<span class="normal"><a href="#__codelineno-6-42"> 42</a></span>
+<span class="normal"><a href="#__codelineno-6-43"> 43</a></span>
+<span class="normal"><a href="#__codelineno-6-44"> 44</a></span>
+<span class="normal"><a href="#__codelineno-6-45"> 45</a></span>
+<span class="normal"><a href="#__codelineno-6-46"> 46</a></span>
+<span class="normal"><a href="#__codelineno-6-47"> 47</a></span>
+<span class="normal"><a href="#__codelineno-6-48"> 48</a></span>
+<span class="normal"><a href="#__codelineno-6-49"> 49</a></span>
+<span class="normal"><a href="#__codelineno-6-50"> 50</a></span>
+<span class="normal"><a href="#__codelineno-6-51"> 51</a></span>
+<span class="normal"><a href="#__codelineno-6-52"> 52</a></span>
+<span class="normal"><a href="#__codelineno-6-53"> 53</a></span>
+<span class="normal"><a href="#__codelineno-6-54"> 54</a></span>
+<span class="normal"><a href="#__codelineno-6-55"> 55</a></span>
+<span class="normal"><a href="#__codelineno-6-56"> 56</a></span>
+<span class="normal"><a href="#__codelineno-6-57"> 57</a></span>
+<span class="normal"><a href="#__codelineno-6-58"> 58</a></span>
+<span class="normal"><a href="#__codelineno-6-59"> 59</a></span>
+<span class="normal"><a href="#__codelineno-6-60"> 60</a></span>
+<span class="normal"><a href="#__codelineno-6-61"> 61</a></span>
+<span class="normal"><a href="#__codelineno-6-62"> 62</a></span>
+<span class="normal"><a href="#__codelineno-6-63"> 63</a></span>
+<span class="normal"><a href="#__codelineno-6-64"> 64</a></span>
+<span class="normal"><a href="#__codelineno-6-65"> 65</a></span>
+<span class="normal"><a href="#__codelineno-6-66"> 66</a></span>
+<span class="normal"><a href="#__codelineno-6-67"> 67</a></span>
+<span class="normal"><a href="#__codelineno-6-68"> 68</a></span>
+<span class="normal"><a href="#__codelineno-6-69"> 69</a></span>
+<span class="normal"><a href="#__codelineno-6-70"> 70</a></span>
+<span class="normal"><a href="#__codelineno-6-71"> 71</a></span>
+<span class="normal"><a href="#__codelineno-6-72"> 72</a></span>
+<span class="normal"><a href="#__codelineno-6-73"> 73</a></span>
+<span class="normal"><a href="#__codelineno-6-74"> 74</a></span>
+<span class="normal"><a href="#__codelineno-6-75"> 75</a></span>
+<span class="normal"><a href="#__codelineno-6-76"> 76</a></span>
+<span class="normal"><a href="#__codelineno-6-77"> 77</a></span>
+<span class="normal"><a href="#__codelineno-6-78"> 78</a></span>
+<span class="normal"><a href="#__codelineno-6-79"> 79</a></span>
+<span class="normal"><a href="#__codelineno-6-80"> 80</a></span>
+<span class="normal"><a href="#__codelineno-6-81"> 81</a></span>
+<span class="normal"><a href="#__codelineno-6-82"> 82</a></span>
+<span class="normal"><a href="#__codelineno-6-83"> 83</a></span>
+<span class="normal"><a href="#__codelineno-6-84"> 84</a></span>
+<span class="normal"><a href="#__codelineno-6-85"> 85</a></span>
+<span class="normal"><a href="#__codelineno-6-86"> 86</a></span>
+<span class="normal"><a href="#__codelineno-6-87"> 87</a></span>
+<span class="normal"><a href="#__codelineno-6-88"> 88</a></span>
+<span class="normal"><a href="#__codelineno-6-89"> 89</a></span>
+<span class="normal"><a href="#__codelineno-6-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-6-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-6-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-6-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-6-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-6-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-6-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-6-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-6-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-6-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-6-100">100</a></span>
+<span class="normal"><a href="#__codelineno-6-101">101</a></span>
+<span class="normal"><a href="#__codelineno-6-102">102</a></span>
+<span class="normal"><a href="#__codelineno-6-103">103</a></span>
+<span class="normal"><a href="#__codelineno-6-104">104</a></span>
+<span class="normal"><a href="#__codelineno-6-105">105</a></span>
+<span class="normal"><a href="#__codelineno-6-106">106</a></span>
+<span class="normal"><a href="#__codelineno-6-107">107</a></span>
+<span class="normal"><a href="#__codelineno-6-108">108</a></span>
+<span class="normal"><a href="#__codelineno-6-109">109</a></span>
+<span class="normal"><a href="#__codelineno-6-110">110</a></span>
+<span class="normal"><a href="#__codelineno-6-111">111</a></span>
+<span class="normal"><a href="#__codelineno-6-112">112</a></span>
+<span class="normal"><a href="#__codelineno-6-113">113</a></span>
+<span class="normal"><a href="#__codelineno-6-114">114</a></span>
+<span class="normal"><a href="#__codelineno-6-115">115</a></span>
+<span class="normal"><a href="#__codelineno-6-116">116</a></span>
+<span class="normal"><a href="#__codelineno-6-117">117</a></span>
+<span class="normal"><a href="#__codelineno-6-118">118</a></span>
+<span class="normal"><a href="#__codelineno-6-119">119</a></span>
+<span class="normal"><a href="#__codelineno-6-120">120</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="c1">// lib/ex20_shared_state/main.dart - drie "bereiken" van gegevens</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="c1">// -------------------------------------------------------------------------</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="c1">//   - de LOKALE toestand van een widget (LocalCounter) verdwijnt met haar;</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="c1">//   - de toestand van een STORE (de winkelwagen) wordt door alle widgets gedeeld</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="c1">//     en overleeft hun verwijdering - maar niet het stoppen van de applicatie;</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="c1">//   - de toestand die op het apparaat is opgeslagen (de voorkeuren) overleeft het stoppen.</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="c1">// En Visibility(maintainState: true): de inhoud is VERBORGEN, maar niet</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="c1">// verwijderd; haar lokale toestand blijft behouden.</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="c1">// Vink "het gebied tonen" uit en weer aan, stop daarna de applicatie en start haar opnieuw:</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="c1">// vergelijk.</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="c1">// =========================================================================</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:provider/provider.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:shared_preferences/shared_preferences.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="k">import</span><span class="w"> </span><span class="s1">'components/shop.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="k">import</span><span class="w"> </span><span class="s1">'components/local_counter.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="k">import</span><span class="w"> </span><span class="s1">'components/cart_summary.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="k">import</span><span class="w"> </span><span class="s1">'stores/cart.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="k">import</span><span class="w"> </span><span class="s1">'stores/preferences.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">  </span><span class="c1">// onmisbaar vóór het gebruik van een "plugin" (code die specifiek is voor Android, iOS,</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="w">  </span><span class="c1">// web...) zoals shared_preferences, VÓÓR runApp</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="w">  </span><span class="n">WidgetsFlutterBinding</span><span class="p">.</span><span class="n">ensureInitialized</span><span class="p">();</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">SharedPreferences</span><span class="p">.</span><span class="n">getInstance</span><span class="p">();</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="w">    </span><span class="c1">// MultiProvider: meerdere providers, in elkaar genest,</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="w">    </span><span class="c1">// boven de hele applicatie</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="w">    </span><span class="n">MultiProvider</span><span class="p">(</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a><span class="w">      </span><span class="nl">providers:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a><span class="w">        </span><span class="n">ChangeNotifierProvider</span><span class="p">(</span><span class="nl">create:</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Cart</span><span class="p">()),</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="w">        </span><span class="n">ChangeNotifierProvider</span><span class="p">(</span><span class="nl">create:</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Preferences</span><span class="p">(</span><span class="n">storage</span><span class="p">)),</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="w">      </span><span class="p">],</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37"></a><span class="w">      </span><span class="nl">child:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Application</span><span class="p">(),</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38"></a><span class="w">    </span><span class="p">),</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40"></a><span class="p">}</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41"></a>
+<a id="__codelineno-6-42" name="__codelineno-6-42"></a><span class="kd">class</span><span class="w"> </span><span class="nc">Application</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">Application</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44"></a>
+<a id="__codelineno-6-45" name="__codelineno-6-45"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47"></a><span class="w">    </span><span class="c1">// watch: de applicatie wordt opnieuw opgebouwd als de voorkeuren veranderen</span>
+<a id="__codelineno-6-48" name="__codelineno-6-48"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">preferences</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">watch</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">MaterialApp</span><span class="p">(</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50"></a><span class="w">      </span><span class="nl">debugShowCheckedModeBanner:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51"></a><span class="w">      </span><span class="nl">theme:</span><span class="w"> </span><span class="n">ThemeData</span><span class="p">(</span><span class="nl">colorSchemeSeed:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">indigo</span><span class="p">),</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52"></a><span class="w">      </span><span class="c1">// het donkere thema, en de keuze tussen de twee</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53"></a><span class="w">      </span><span class="nl">darkTheme:</span><span class="w"> </span><span class="n">ThemeData</span><span class="p">(</span><span class="nl">colorSchemeSeed:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">indigo</span><span class="p">,</span><span class="w"> </span><span class="nl">brightness:</span><span class="w"> </span><span class="n">Brightness</span><span class="p">.</span><span class="n">dark</span><span class="p">),</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54"></a><span class="w">      </span><span class="nl">themeMode:</span><span class="w"> </span><span class="n">preferences</span><span class="p">.</span><span class="n">dark</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">ThemeMode</span><span class="p">.</span><span class="n">dark</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ThemeMode</span><span class="p">.</span><span class="n">light</span><span class="p">,</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55"></a><span class="w">      </span><span class="c1">// builder: omhult ALLE schermen; hier de grootte van de tekst</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56"></a><span class="w">      </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">MediaQuery</span><span class="p">(</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57"></a><span class="w">        </span><span class="nl">data:</span><span class="w"> </span><span class="n">MediaQuery</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">copyWith</span><span class="p">(</span><span class="nl">textScaler:</span><span class="w"> </span><span class="n">TextScaler</span><span class="p">.</span><span class="n">linear</span><span class="p">(</span><span class="n">preferences</span><span class="p">.</span><span class="n">size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">16</span><span class="p">)),</span>
+<a id="__codelineno-6-58" name="__codelineno-6-58"></a><span class="w">        </span><span class="nl">child:</span><span class="w"> </span><span class="n">child</span><span class="o">!</span><span class="p">,</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60"></a><span class="w">      </span><span class="nl">home:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SharedStatePage</span><span class="p">(),</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63"></a><span class="p">}</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64"></a>
+<a id="__codelineno-6-65" name="__codelineno-6-65"></a><span class="kd">class</span><span class="w"> </span><span class="nc">SharedStatePage</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SharedStatePage</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67"></a>
+<a id="__codelineno-6-68" name="__codelineno-6-68"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69"></a><span class="w">  </span><span class="n">State</span><span class="o">&lt;</span><span class="n">SharedStatePage</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createState</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_SharedStatePageState</span><span class="p">();</span>
+<a id="__codelineno-6-70" name="__codelineno-6-70"></a><span class="p">}</span>
+<a id="__codelineno-6-71" name="__codelineno-6-71"></a>
+<a id="__codelineno-6-72" name="__codelineno-6-72"></a><span class="kd">class</span><span class="w"> </span><span class="nc">_SharedStatePageState</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="n">SharedStatePage</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-73" name="__codelineno-6-73"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">_areaVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-6-74" name="__codelineno-6-74"></a>
+<a id="__codelineno-6-75" name="__codelineno-6-75"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-6-76" name="__codelineno-6-76"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-77" name="__codelineno-6-77"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">preferences</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">watch</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-6-78" name="__codelineno-6-78"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span>
+<a id="__codelineno-6-79" name="__codelineno-6-79"></a><span class="w">      </span><span class="nl">appBar:</span><span class="w"> </span><span class="n">AppBar</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Example 20 - a shared state'</span><span class="p">)),</span>
+<a id="__codelineno-6-80" name="__codelineno-6-80"></a><span class="w">      </span><span class="nl">body:</span><span class="w"> </span><span class="n">ListView</span><span class="p">(</span>
+<a id="__codelineno-6-81" name="__codelineno-6-81"></a><span class="w">        </span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">12</span><span class="p">),</span>
+<a id="__codelineno-6-82" name="__codelineno-6-82"></a><span class="w">        </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-6-83" name="__codelineno-6-83"></a><span class="w">          </span><span class="n">SwitchListTile</span><span class="p">(</span>
+<a id="__codelineno-6-84" name="__codelineno-6-84"></a><span class="w">            </span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'dark theme'</span><span class="p">),</span>
+<a id="__codelineno-6-85" name="__codelineno-6-85"></a><span class="w">            </span><span class="nl">value:</span><span class="w"> </span><span class="n">preferences</span><span class="p">.</span><span class="n">dark</span><span class="p">,</span>
+<a id="__codelineno-6-86" name="__codelineno-6-86"></a><span class="w">            </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">preferences</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="nl">dark:</span><span class="w"> </span><span class="n">v</span><span class="p">),</span>
+<a id="__codelineno-6-87" name="__codelineno-6-87"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-6-88" name="__codelineno-6-88"></a><span class="w">          </span><span class="n">ListTile</span><span class="p">(</span>
+<a id="__codelineno-6-89" name="__codelineno-6-89"></a><span class="w">            </span><span class="nl">title:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'text size: </span><span class="si">${</span><span class="n">preferences</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">round</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">),</span>
+<a id="__codelineno-6-90" name="__codelineno-6-90"></a><span class="w">            </span><span class="nl">subtitle:</span><span class="w"> </span><span class="n">Slider</span><span class="p">(</span>
+<a id="__codelineno-6-91" name="__codelineno-6-91"></a><span class="w">              </span><span class="nl">value:</span><span class="w"> </span><span class="n">preferences</span><span class="p">.</span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-6-92" name="__codelineno-6-92"></a><span class="w">              </span><span class="nl">min:</span><span class="w"> </span><span class="m">12</span><span class="p">,</span>
+<a id="__codelineno-6-93" name="__codelineno-6-93"></a><span class="w">              </span><span class="nl">max:</span><span class="w"> </span><span class="m">22</span><span class="p">,</span>
+<a id="__codelineno-6-94" name="__codelineno-6-94"></a><span class="w">              </span><span class="nl">divisions:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<a id="__codelineno-6-95" name="__codelineno-6-95"></a><span class="w">              </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">preferences</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="nl">size:</span><span class="w"> </span><span class="n">v</span><span class="p">),</span>
+<a id="__codelineno-6-96" name="__codelineno-6-96"></a><span class="w">            </span><span class="p">),</span>
+<a id="__codelineno-6-97" name="__codelineno-6-97"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-6-98" name="__codelineno-6-98"></a><span class="w">          </span><span class="n">CheckboxListTile</span><span class="p">(</span>
+<a id="__codelineno-6-99" name="__codelineno-6-99"></a><span class="w">            </span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'show the area'</span><span class="p">),</span>
+<a id="__codelineno-6-100" name="__codelineno-6-100"></a><span class="w">            </span><span class="nl">value:</span><span class="w"> </span><span class="n">_areaVisible</span><span class="p">,</span>
+<a id="__codelineno-6-101" name="__codelineno-6-101"></a><span class="w">            </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_areaVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="o">!</span><span class="p">),</span>
+<a id="__codelineno-6-102" name="__codelineno-6-102"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-6-103" name="__codelineno-6-103"></a><span class="w">          </span><span class="c1">// verwijderd: deze widgets verdwijnen, met hun lokale toestand</span>
+<a id="__codelineno-6-104" name="__codelineno-6-104"></a><span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_areaVisible</span><span class="p">)</span><span class="w"> </span><span class="p">...[</span><span class="k">const</span><span class="w"> </span><span class="n">Shop</span><span class="p">(),</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CartSummary</span><span class="p">(),</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">LocalCounter</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="s1">'Local state'</span><span class="p">)],</span>
+<a id="__codelineno-6-105" name="__codelineno-6-105"></a><span class="w">          </span><span class="c1">// verborgen: de widget blijft in het geheugen, haar toestand blijft behouden</span>
+<a id="__codelineno-6-106" name="__codelineno-6-106"></a><span class="w">          </span><span class="n">Visibility</span><span class="p">(</span>
+<a id="__codelineno-6-107" name="__codelineno-6-107"></a><span class="w">            </span><span class="nl">visible:</span><span class="w"> </span><span class="n">_areaVisible</span><span class="p">,</span>
+<a id="__codelineno-6-108" name="__codelineno-6-108"></a><span class="w">            </span><span class="nl">maintainState:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-6-109" name="__codelineno-6-109"></a><span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">LocalCounter</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="s1">'Local state, in a Visibility'</span><span class="p">),</span>
+<a id="__codelineno-6-110" name="__codelineno-6-110"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-6-111" name="__codelineno-6-111"></a><span class="w">          </span><span class="k">const</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span>
+<a id="__codelineno-6-112" name="__codelineno-6-112"></a><span class="w">            </span><span class="nl">padding:</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">symmetric</span><span class="p">(</span><span class="nl">vertical:</span><span class="w"> </span><span class="m">8</span><span class="p">),</span>
+<a id="__codelineno-6-113" name="__codelineno-6-113"></a><span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Outside the area, a second summary of the SAME cart (it stays there when the area disappears):'</span><span class="p">),</span>
+<a id="__codelineno-6-114" name="__codelineno-6-114"></a><span class="w">          </span><span class="p">),</span>
+<a id="__codelineno-6-115" name="__codelineno-6-115"></a><span class="w">          </span><span class="k">const</span><span class="w"> </span><span class="n">CartSummary</span><span class="p">(),</span>
+<a id="__codelineno-6-116" name="__codelineno-6-116"></a><span class="w">        </span><span class="p">],</span>
+<a id="__codelineno-6-117" name="__codelineno-6-117"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-6-118" name="__codelineno-6-118"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-6-119" name="__codelineno-6-119"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-120" name="__codelineno-6-120"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>Regels 27–28: <i>[shared_preferences] </i>is een „plugin”: het gebruikt platformspecifieke code (<i>[Android]</i>, web...). Om het te gebruiken VÓÓR [runApp]moet u eerst <i>[Flutter] </i>initialiseren (<i><b>[ensureInitialized]</b></i>). Het lezen uit de opslag is asynchroon: <i><b>[main] </b></i>wacht tot het is voltooid;
+  </li>
+  <li>regels 32–35: <i>[MultiProvider] </i>plaatst meerdere providers, de een binnen de ander, bovenaan de hele applicatie. <i>[ChangeNotifierProvider] </i>maakt een <i>[ChangeNotifier] </i>(<i><b>[create]</b></i>), levert die aan zijn nakomelingen, bouwt de nakomelingen die erop zijn geabonneerd opnieuw op wanneer hij verandert en geeft hem vrij wanneer hij verdwijnt;
+  </li>
+  <li>regel 48: de applicatie leest de voorkeuren en abonneert zich erop; ze wordt opnieuw opgebouwd wanneer die veranderen;
+  </li>
+  <li>regels 53–54: twee thema’s, licht en donker, en de mogelijkheid om tussen beide te kiezen (<i><b>[themeMode]</b></i>);
+  </li>
+  <li>regels 56–58: de <i><b>[builder] </b></i>van <i>[MaterialApp] </i>omhult ALLE schermen. Hier wordt de tekstgrootte voor de hele app gewijzigd: <i>[MediaQuery] </i>beschrijft het scherm en de instellingen van de gebruiker (waaronder <i><b>[textScaler]</b></i>, de vergrotingsfactor van de tekst, die ook kan worden aangepast in de toegankelijkheidsinstellingen van de telefoon);
+  </li>
+  <li>regel 104: verwijderd; het gebied verdwijnt, samen met de lokale toestand van zijn widgets;
+  </li>
+  <li>Regels 106–109: <i>[Visibility] </i>met <i><b>[maintainState: true] VERBERGT zijn kind zonder het te verwijderen</b></i>: de toestand ervan blijft behouden. (Dit is wat <i><b>[&lt;Activity mode=&quot;hidden&quot;&gt;]</b></i> doet in de cursus <i>[React]</i>.)
+  </li>
+</ul>
+
+<p>We voegen twee artikelen toe en klikken eenmaal op elke lokale teller (links); we verwijderen het gebied en schakelen over naar de donkere modus (in het midden); we plaatsen het gebied terug (rechts):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000001000004380000092462998488.png" width="179" height="388" style="display:inline-block; margin:4px;width:4.733cm;height:10.255cm;" class="odt-zoomable" data-zoom-src="images/10000001000004380000092462998488.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000001000004380000092453B16BB3.png" width="179" height="388" style="display:inline-block; margin:4px;width:4.733cm;height:10.255cm;" class="odt-zoomable" data-zoom-src="images/10000001000004380000092453B16BB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000010000043800000924F68677BD.png" width="179" height="388" style="display:inline-block; margin:4px;width:4.733cm;height:10.255cm;" class="odt-zoomable" data-zoom-src="images/100000010000043800000924F68677BD.png" /></td></tr></table>
+
+<p>De winkelwagen heeft het verwijderen van de sectie overleefd (zoals het tweede overzicht laat zien); de verwijderde teller is op nul teruggezet; de verborgen teller heeft zijn waarde behouden. Stop de app en start hem opnieuw: het donkere thema en de tekstgrootte blijven behouden en de winkelwagen is leeg.</p>
+<p>Waarom <em>[provider]</em>? Er zijn veel bibliotheken voor toestandsbeheer voor <em>[Flutter]</em> (<em>[Riverpod]</em>, <em>[Bloc]</em>, <em>[GetX]</em>, <em>[MobX]</em>...). <em>[provider]</em> is de eenvoudigste: het is gewoon een handige manier om de <em>[InheritedWidget]</em> uit voorbeeld 14 te schrijven, gebaseerd op de <em>[ChangeNotifier]</em> van <em>[Flutter]</em>. Dit is de bibliotheek die in de architectuurgids van de documentatie van <em>[Flutter]</em> wordt gebruikt en die in de casus zal worden gebruikt.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

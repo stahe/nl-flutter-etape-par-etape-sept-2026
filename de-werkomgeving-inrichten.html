@@ -1,0 +1,1137 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het mobiele framework [Flutter]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026/de-werkomgeving-inrichten.html">
+      
+      
+        <link rel="prev" href="inleiding.html">
+      
+      
+        <link rel="next" href="aan-de-slag-met-flutter.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2. De werkomgeving inrichten - Stapsgewijze inleiding tot het mobiele framework [Flutter]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het mobiele framework [Flutter]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-de-werkomgeving-inrichten" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het mobiele framework [Flutter]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. De werkomgeving inrichten
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het mobiele framework [Flutter]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het mobiele framework [Flutter]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het mobiele framework [Flutter]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-flutter-etape-par-etape-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="de-werkomgeving-inrichten.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-de-hulpmiddelen-installeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. De hulpmiddelen installeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-de-flutter-client-installeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. De Flutter-client installeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-android-studio-en-de-opdrachtregelprogrammas-van-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Android Studio en de opdrachtregelprogramma&#x27;s van Android
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-een-android-emulator-instellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Een Android-emulator instellen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aan-de-slag-met-flutter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Aan de slag met Flutter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="widgets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Widgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="routering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Routering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asynchrone-verwerking-en-gedeelde-toestand.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Asynchrone verwerking en gedeelde toestand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-rdvmedecins-server-een-blackbox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. De RdvMedecins-server, een blackbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="communiceren-met-de-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Communiceren met de server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-flutter-client-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de Flutter-client voor de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uitrol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Uitrol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="chapitre-1-mise-en-place-de-lenvironnement-de-travail" name="chapitre-1-mise-en-place-de-lenvironnement-de-travail" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-de-werkomgeving-inrichten">2. <span style="color: #2e74b5">De werkomgeving inrichten</span></h1>
+<p><span id="installer-les-outils" name="installer-les-outils" class="odt-bookmark-anchor"></span></p>
+<h2 id="21-de-hulpmiddelen-installeren">2.1. <span style="color: #2e74b5">De hulpmiddelen installeren</span></h2>
+<ol>
+<li>
+<p><strong>Node.js</strong>: download en installeer versie 22 (of later) van <a href="https://nodejs.org/"><u><span style="color: #0563c1">nodejs.org</span></u></a>. Controleer de installatie in een terminal:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>node --version
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>npm --version
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p><strong>Visual Studio Code</strong> (VSCode): gratis te downloaden op <a href="https://code.visualstudio.com/"><u><span style="color: #0563c1">code.visualstudio.com</span></u></a>. Installeer de extensie [Flutter] (die ook de extensie [Dart] installeert).</p>
+</li>
+<li>
+<p><strong>[MySQL] 8</strong>: installeer bijvoorbeeld via <a href="https://www.apachefriends.org/"><u><span style="color: #0563c1">XAMPP</span></u></a>, <a href="https://laragon.org/"><u><span style="color: #0563c1">Laragon</span></u></a> (onder Windows), of rechtstreeks via <a href="https://dev.mysql.com/downloads/mysql/"><u><span style="color: #0563c1">[MySQL] Community Server</span></u></a>. Een grafisch beheerprogramma (phpMyAdmin, <em>[MySQL]</em> Workbench, DBeaver, HeidiSQL…) maakt het werk eenvoudiger. In het vervolg wordt het hulpmiddel Laragon gebruikt.</p>
+</li>
+</ol>
+<h2 id="22-de-flutter-client-installeren">2.2. <span style="color: #2e74b5">De Flutter-client installeren</span></h2>
+<p>Start VSCode zonder een project op te geven:</p>
+<p><img src="images/1000000000000299000000BE1659BF59.png" width="333" height="95" style="width:8.798cm;height:2.514cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000299000000BE1659BF59.png" /></p>
+<ul>
+<li>Open in [1-2] het opdrachtenpalet;</li>
+</ul>
+<p><img src="images/10000000000001C200000091697A7090.png" width="225" height="73" style="width:5.953cm;height:1.919cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C200000091697A7090.png" /></p>
+<ul>
+<li>Maak in [3] een nieuw Flutter-project;</li>
+</ul>
+<p><img src="images/100000000000055F00000115D79D336F.png" width="602" height="122" style="width:15.921cm;height:3.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000055F00000115D79D336F.png" /></p>
+<ul>
+<li>maak in [4] een app;</li>
+</ul>
+<p><img src="images/1000000000000567000001A3ADEBE84C.png" width="602" height="182" style="width:15.921cm;height:4.822cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000567000001A3ADEBE84C.png" /></p>
+<ul>
+<li>Geef in [5-6] een map op waarin de submap van het project wordt aangemaakt;</li>
+</ul>
+<p><img src="images/100000000000033B000000E9893CB218.png" width="414" height="117" style="width:10.941cm;height:3.083cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000033B000000E9893CB218.png" /></p>
+<ul>
+<li>geef in [6] het project een naam. Dit wordt ook de naam van de map die voor het project wordt aangemaakt;</li>
+</ul>
+<p><img src="images/10000000000004BE000001EA71832475.png" width="602" height="243" style="width:15.921cm;height:6.426cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004BE000001EA71832475.png" /></p>
+<ul>
+<li>Geef in [1-3] de doelplatformen van het project op [1 – Android application, 2 – desktop application, 3 – web application];</li>
+</ul>
+<p><img src="images/10000000000001A600000359CB73D876.png" width="190" height="384" style="width:5.02cm;height:10.16cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A600000359CB73D876.png" /></p>
+<ul>
+<li>in [4] het aangemaakte project. VSCode downloadt automatisch de Flutter-SDK;</li>
+</ul>
+<p>Het commando <strong><em>[flutter doctor]</em></strong> controleert per doelplatform of alles wat <em>[Flutter]</em> nodig heeft aanwezig is. Voer het uit in een VSCode-terminal van het zojuist aangemaakte Flutter-project:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>flutter doctor
+</code></pre></div>
+<p>Als alles in orde is, krijgt u een resultaat zoals dit (versienummers kunnen verschillen):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>PS C:\Data\st-2026\dev\flutter-nestjs-sept-2026\flutter_application_1&gt; flutter doctor
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Doctor summary (to see all details, run flutter doctor -v):
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>[√] Flutter (Channel stable, 3.44.9, on Microsoft Windows [version 10.0.26200.9457], locale fr-FR)
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>[√] Windows Version (Windows 11 or higher, 25H2, 2009)
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>[√] Android toolchain - develop for Android devices (Android SDK version 37.0.0)
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>[√] Chrome - develop for the web
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>[√] Visual Studio - develop Windows apps (Visual Studio Build Tools 2026 18.9.0)
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>[√] Connected device (3 available)
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>[√] Network resources
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>• No issues found!
+</code></pre></div></td></tr></table></div>
+<p>Elke regel begint met een symbool: <em>[√]</em> (alles is in orde), <em>[!]</em> (waarschuwing: een element ontbreekt, wat niet per se verhindert dat de code werkt), of <em>[X]</em> (fout). Voor deze cursus zijn de relevante regels <em>[Flutter]</em>, <em>[Android toolchain]</em> (compilatie voor een telefoon), <em>[Android]</em> en <em>[Connected device]</em> (ten minste één gedetecteerd apparaat, namelijk de telefoon). De regels <em>[Chrome]</em> (webplatform) en <em>[Visual Studio]</em> (Windows-platform) gelden alleen voor die platformen: een <em>[!]</em> of <em>[X]</em> bij een platform dat u niet gebruikt, kunt u negeren.</p>
+<p>Als <em>[Android toolchain]</em> meldt „cmdline-tools component is missing”, installeer dan <em>[Android SDK Command-line Tools]</em> (zie hieronder); als het „Android license status unknown” meldt, accepteer dan de licenties (stap 5). Het commando <strong><em>[flutter doctor -v]</em></strong> geeft details over elke controle.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span>
+<span class="normal"><a href="#__codelineno-3-31">31</a></span>
+<span class="normal"><a href="#__codelineno-3-32">32</a></span>
+<span class="normal"><a href="#__codelineno-3-33">33</a></span>
+<span class="normal"><a href="#__codelineno-3-34">34</a></span>
+<span class="normal"><a href="#__codelineno-3-35">35</a></span>
+<span class="normal"><a href="#__codelineno-3-36">36</a></span>
+<span class="normal"><a href="#__codelineno-3-37">37</a></span>
+<span class="normal"><a href="#__codelineno-3-38">38</a></span>
+<span class="normal"><a href="#__codelineno-3-39">39</a></span>
+<span class="normal"><a href="#__codelineno-3-40">40</a></span>
+<span class="normal"><a href="#__codelineno-3-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>PS C:\Data\st-2026\dev\flutter-nestjs-sept-2026\flutter_application_1&gt; flutter doctor -v
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>[√] Flutter (Channel stable, 3.44.9, on Microsoft Windows [version 10.0.26200.9457], locale fr-FR) [305ms]
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>    • Flutter version 3.44.9 on channel stable at C:\Users\serge\flutter
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>    • Upstream repository https://github.com/flutter/flutter.git
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>    • Framework revision 6b182d2c75 (7 weeks ago), 2026-08-05 10:04:07 -0700
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>    • Engine revision 5a2a6a42cc
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>    • Dart version 3.12.2
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>    • DevTools version 2.57.0
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop,
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>      enable-android, enable-ios, cli-animations, enable-native-assets, enable-swift-package-manager,
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>      omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a>[√] Windows Version (Windows 11 or higher, 25H2, 2009) [895ms]
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a>[√] Android toolchain - develop for Android devices (Android SDK version 37.0.0) [1 793ms]
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>    • Android SDK at C:\Users\serge\AppData\Local\Android\sdk
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>    • Emulator version 37.1.11.0 (build_id 15917651) (CL:N/A)
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a>    • Platform android-37.0, build-tools 37.0.0
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a>    • Java binary at: C:\Program Files\Android\Android Studio\jbr\bin\java
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a>      This is the JDK bundled with the latest Android Studio installation on this machine.
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a>      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a>    • Java version OpenJDK Runtime Environment (build 25.0.3+-15898627-b508.16)
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a>    • All Android licenses accepted.
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a>[√] Chrome - develop for the web [114ms]
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a>    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a>
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a>[√] Visual Studio - develop Windows apps (Visual Studio Build Tools 2026 18.9.0) [113ms]
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a>    • Visual Studio at C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a>    • Visual Studio Build Tools 2026 version 18.9.12105.275
+<a id="__codelineno-3-31" name="__codelineno-3-31"></a>    • Windows 10 SDK version 10.0.26100.0
+<a id="__codelineno-3-32" name="__codelineno-3-32"></a>
+<a id="__codelineno-3-33" name="__codelineno-3-33"></a>[√] Connected device (3 available) [216ms]
+<a id="__codelineno-3-34" name="__codelineno-3-34"></a>    • Windows (desktop) • windows • windows-x64    • Microsoft Windows [version 10.0.26200.9457]
+<a id="__codelineno-3-35" name="__codelineno-3-35"></a>    • Chrome (web)      • chrome  • web-javascript • Google Chrome 151.0.7922.174
+<a id="__codelineno-3-36" name="__codelineno-3-36"></a>    • Edge (web)        • edge    • web-javascript • Microsoft Edge 153.0.4234.48
+<a id="__codelineno-3-37" name="__codelineno-3-37"></a>
+<a id="__codelineno-3-38" name="__codelineno-3-38"></a>[√] Network resources [274ms]
+<a id="__codelineno-3-39" name="__codelineno-3-39"></a>    • All expected network resources are available.
+<a id="__codelineno-3-40" name="__codelineno-3-40"></a>
+<a id="__codelineno-3-41" name="__codelineno-3-41"></a>• No issues found!
+</code></pre></div></td></tr></table></div>
+<p>Toon nu de applicaties (apparaten) die Flutter herkent:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span>
+<span class="normal"><a href="#__codelineno-4-4">4</a></span>
+<span class="normal"><a href="#__codelineno-4-5">5</a></span>
+<span class="normal"><a href="#__codelineno-4-6">6</a></span>
+<span class="normal"><a href="#__codelineno-4-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>PS ...&gt; flutter devices                 
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>Found 4 connected devices:
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>sdk gphone16k x86 64 (mobile) • emulator-5554 • android-x64    • Android 17 (API 37) (emulator)
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>Windows (desktop)             • windows       • windows-x64    • Microsoft Windows [version
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>10.0.26200.9457]
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>Chrome (web)                  • chrome        • web-javascript • Google Chrome 153.0.8010.48
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>Edge (web)                    • edge          • web-javascript • Microsoft Edge 153.0.4234.48
+</code></pre></div></td></tr></table></div>
+<p>In kolom 2 vindt u de id&#x27;s van de herkende apparaten. Zo start u de Flutter-app op een van die apparaten:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>flutter run -d &lt;device_id&gt;
+</code></pre></div>
+<p>Start bijvoorbeeld de app [flutter_application_1] in de browser Edge:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>flutter run -d edge
+</code></pre></div>
+<p>In de browser Edge verschijnt het volgende resultaat:</p>
+<p><img src="images/10000000000004B3000003FC206B9EE0.png" width="361" height="306" style="width:9.55cm;height:8.1cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004B3000003FC206B9EE0.png" /></p>
+<p>We beschrijven nu hoe u de hulpmiddelen voor Android-ontwikkeling installeert.</p>
+<p><span id="android-studio-et-les-outils-de-ligne-de-commande-android" name="android-studio-et-les-outils-de-ligne-de-commande-android" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-android-studio-en-de-opdrachtregelprogrammas-van-android">2.3. <span style="color: #2e74b5">Android Studio en de opdrachtregelprogramma&#x27;s van Android</span></h2>
+<p>Het doelapparaat voor deze cursus is een <em>[Android]</em>-telefoon. Om de applicatie te compileren en op deze telefoon te installeren, <em>[Flutter] heeft de [Android]-SDK nodig</em>, die samen met <em>[Android Studio]</em>, de ontwikkelomgeving van Google, wordt geïnstalleerd. <em>[Android Studio]</em> wordt niet gebruikt om code te schrijven (de editor blijft <em>[VSCode]</em>); het dient hier uitsluitend om de [Android]-SDK te installeren en bij te werken.</p>
+<ol>
+<li><strong><em>[Android Studio]</em></strong>: download het gratis op [https://developer.android.com/studio] en installeer het. Wanneer u het voor het eerst start, biedt de wizard een standaardinstallatie aan: accepteer die, en de [Android]-SDK wordt gedownload.</li>
+</ol>
+<p><img src="images/100000000000061F000004EF3DA687E7.png" width="470" height="379" style="width:12.441cm;height:10.021cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000061F000004EF3DA687E7.png" /></p>
+<ol>
+<li>Open <strong><em>[SDK Manager]</em></strong> vanuit <em>[Android Studio]</em> (via het menu <em>[Tools / SDK Manager]</em> wanneer een project is geopend, of via <em>[More Actions / SDK Manager]</em> op het startscherm): hiermee installeert en update u de onderdelen van de [Android]-SDK.</li>
+</ol>
+<ol start="2">
+  <li><i>[SDK Platforms]</i> tabblad: controleer of een recent <i>[Android]</i>-platform is geïnstalleerd (de documentatie van <i>[Flutter]</i> vermeldt ten tijde van het schrijven versie 36).
+  </li>
+</ol>
+
+<p><img src="images/10000000000005D80000038F60765B8C.png" width="449" height="273" style="width:11.869cm;height:7.23cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005D80000038F60765B8C.png" /></p>
+<ol>
+  <li><i>[SDK Tools]</i> tabblad: vink <i><b>[Android SDK Command-line Tools (latest)]</b></i>, <i>[Android SDK Build-Tools]</i> en <i>[Android SDK Platform-Tools] </i>aan (en ook <i>[Android Emulator] </i>als u op een emulator wilt testen) en klik vervolgens op <i>[Apply]</i>. De documentatie van <i>[Flutter] </i>adviseert daarnaast <i>[CMake] </i>en <i>[NDK (Side by side)]</i>. Het zijn de pakketten <i>[Android SDK Command-line Tools] </i>die ontbreken wanneer <i>[flutter doctor] </i>„cmdline-tools component is missing” meldt.
+  </li>
+  <li>Accepteer de licenties van de [Android]-SDK<i> </i>door het volgende commando in te voeren in een terminal binnen het Flutter-project en daarna bij elke vraag <i>„[y]” </i>te antwoorden tot u de melding „All SDK package licenses accepted.” ziet:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>flutter doctor --android-licenses
+</code></pre></div>
+<p><strong><em>[Note]</em></strong>: Met versie 23.0 van <em>[Android SDK Command-line Tools]</em>kan het bovenstaande commando direct eindigen, zonder iets te vragen, met de melding „The --licenses option is no longer needed.” Dit is een bekend probleem in <em>[Flutter]</em> (issues 191558 en 191487 op github.com/flutter/flutter). Oplossing: vink in <em>[SDK Manager]</em>, tabblad <em>[SDK Tools]</em> de optie <em>[Show Package Details]</em> aan, vervang versie 23.0 van <em>[Android SDK Command-line Tools]</em> door versie 22.0, klik op <em>[Apply],</em> en voer het commando daarna opnieuw uit.</p>
+<p><span id="tester-sur-un-emulateur-android" name="tester-sur-un-emulateur-android" class="odt-bookmark-anchor"></span></p>
+<h2 id="24-een-android-emulator-instellen">2.4. <span style="color: #4f81bd"><span style="color: #2e74b5">Een Android-emulator </span><span style="color: #2e74b5">instellen</span></span></h2>
+<p>Als u geen telefoon hebt, kunt u de app testen op een <em>[Android]</em>-emulator: een virtuele telefoon die in een venster op uw computer draait. <em>[Android Studio]</em> installeert het programma <em>[Android Emulator]</em> (als dat in de <em>[SDK Manager]</em> was aangevinkt, zie hierboven), maar levert geen kant-en-klaar virtueel apparaat mee: u moet er zelf een aanmaken.</p>
+<ol>
+  <li><i><b>[Prerequisite]</b></i>: virtualisatie moet zijn ingeschakeld in het <i>[BIOS]</i> van de computer en onder <i>[Windows]</i> moet de functie <i>[Windows Hypervisor Platform]</i> zijn aangevinkt (<i>[Control Panel / Programs / Turn Windows features on or off]</i>), waarvoor een herstart nodig is. Anders start de emulator niet of blijft hij erg traag.
+  </li>
+  <li>Open <i><b>[Device Manager] </b></i>vanuit <i>[Android Studio]</i>: <i>[More Actions / Virtual Device Manager] </i>op het startscherm, of <i>[Tools / Device Manager] </i>wanneer een project is geopend (afhankelijk van de versie: <i>[View / Tool Windows / Device Manager]</i>).
+  </li>
+</ol>
+
+<p><img src="images/10000000000003980000036506662E07.png" width="276" height="261" style="width:7.301cm;height:6.9cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003980000036506662E07.png" /></p>
+<ol>
+  <li>Klik op <i>[Create Device]</i>, kies een sjabloon (bijvoorbeeld <i>[Pixel 8]</i>) en daarna <i>[Next]</i>. Kies een recent <i>[Android]</i>-systeemimage voor de processor <i>[x86_64]</i> en download die via de link <i>[Download]</i> ernaast, en klik dan op <i>[Next] </i>en <i>[Finish]</i>.
+  </li>
+</ol>
+
+<p><img src="images/100000000000046D00000328B20C690A.png" width="340" height="242" style="width:8.991cm;height:6.41cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000046D00000328B20C690A.png" /></p>
+<p><img src="images/1000000000000584000001DFE5F7CD5D.png" width="424" height="144" style="width:11.21cm;height:3.799cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000584000001DFE5F7CD5D.png" /></p>
+<p><img src="images/10000000000006F50000055B37D51A84.png" width="534" height="411" style="width:14.139cm;height:10.88cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006F50000055B37D51A84.png" /></p>
+<ol>
+  <li>Start de emulator met de knop <i>[Play]</i> in de <i>[Device Manager]:</i>
+  </li>
+</ol>
+
+<p><img src="images/10000000000004250000011F4B23E279.png" width="318" height="86" style="width:8.421cm;height:2.281cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004250000011F4B23E279.png" /></p>
+<ol>
+  <li>Wacht tot het beginscherm van <i>[Android]</i> in het emulatorvenster verschijnt: de eerste start kan enkele minuten duren. Controleer daarna of <i>[Flutter] </i>de emulator herkent; die moet in de lijst verschijnen (bijvoorbeeld <i>[emulator-5554]</i>, platform <i>[android-x64]</i>):
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>flutter devices
+</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span>
+<span class="normal"><a href="#__codelineno-9-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>PS C:\Data\st-2026\dev\flutter-nestjs-sept-2026\rdvmedecins_flutter_client&gt; flutter devices
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>Found 4 connected devices:
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>  sdk gphone16k x86 64 (mobile) • emulator-5554 • android-x64    • Android 17 (API 37) (emulator)
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>  Windows (desktop)             • windows       • windows-x64    • Microsoft Windows [version
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>  10.0.26200.9457]
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>  Chrome (web)                  • chrome        • web-javascript • Google Chrome 153.0.8010.48
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>  Edge (web)                    • edge          • web-javascript • Microsoft Edge 153.0.4234.48
+</code></pre></div></td></tr></table></div>
+<p><strong><em>[Note]</em></strong>: als <em>[flutter devices]</em> de emulator niet toont maar de melding „Device emulator-5554 is offline” geeft, is de emulator nog niet klaar met opstarten, of verkeert <em>[adb]</em> (het programma dat de computer met het apparaat verbindt, geïnstalleerd samen met <em>[Android SDK Platform-Tools]</em>) in een inconsistente toestand. Probeer het volgende in deze volgorde: (1) wacht tot het welkomstscherm verschijnt en voer het commando daarna opnieuw uit; (2) herstart <em>[adb]</em> met de volgende drie commando&#x27;s (onder <em>[Windows]</em>, in <em>[PowerShell]</em>), waarbij het laatste „device” moet tonen in plaats van „offline”; (3) kies in het menu van het apparaat in de <em>[Device Manager]</em> (<em>[⋮]</em>) de optie <em>[Cold Boot Now]</em>, of als laatste redmiddel zelfs <em>[Wipe Data]</em> .</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>&amp; "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" kill-server
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>&amp; "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" start-server
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>&amp; "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" devices
+</code></pre></div></td></tr></table></div>
+<p>Als het probleem blijft bestaan, controleert u met <em>[where.exe adb]</em> of er geen andere <em>[adb]</em> van een andere versie in het <em>[PATH]</em> aanwezig is: twee versies van <em>[adb]</em> die strijden om de verbinding veroorzaken dit probleem.</p>
+<p>Zodra de emulator wordt herkend, start de applicatie erop met het volgende commando (zie de paragraaf <a href="casus-de-flutter-client-voor-de-applicatie-rdvmedecins.html#refheadingtoc614471043670173"><u><span style="color: #0563c1">„Installatie en uitvoering”</span></u></a>): </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>flutter run -d emulator-5554
+</code></pre></div>
+<p><img src="images/1000000000000326000005D706FD3BC3.png" width="242" height="449" style="width:6.399cm;height:11.869cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000326000005D706FD3BC3.png" /></p>
+<p><span style="color: #2e74b5"><span id="preparer-le-telephone-android" name="preparer-le-telephone-android" class="odt-bookmark-anchor"></span>De Android-telefoon voorbereiden</span></p>
+<p>Om de applicatie op een echte <em>[Android]</em>-telefoon uit te voeren, moet de telefoon zo worden ingesteld dat hij vanaf de computer kan worden bestuurd:</p>
+<ol>
+  <li>Schakel de ontwikkelaarsopties in: open <i>[Settings / About phone]</i> en tik daarna meerdere keren (meestal 7) op <i>[Build number]</i> tot de telefoon aangeeft dat u ontwikkelaar bent. De exacte labels verschillen per fabrikant.
+  </li>
+  <li>Schakel <i>[USB debugging] </i>in via het menu <i>[Developer options] </i> (dat in de vorige stap is toegevoegd).
+  </li>
+  <li>Sluit de telefoon met een USB-kabel die gegevens overdraagt (en niet alleen de telefoon oplaadt) aan op de computer en accepteer op de telefoon het verzoek om autorisatie voor USB-foutopsporing. Als de telefoon onder Windows niet wordt herkend, installeert u het USB-stuurprogramma van de fabrikant („OEM USB drivers”, zie [https://developer.android.com/studio/run/oem-usb]).
+  </li>
+  <li>Controleer of <i>[Flutter] </i>de telefoon kan detecteren: die moet verschijnen in de lijst die door het volgende commando wordt weergegeven, samen met het platform <i>[android]</i>:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>flutter devices
+</code></pre></div>
+<p>De telefoon krijgt toegang tot de <em>[NestJS]</em>-server via het IP-adres van de computer op het lokale netwerk (niet via <em>[localhost]</em>): deze configuratie wordt beschreven in hoofdstuk 5.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
